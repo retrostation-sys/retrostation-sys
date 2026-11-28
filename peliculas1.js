@@ -1,4 +1,3 @@
-// VIDEO yqWX86uT5jM
 function p1(a, b, c, d, e, f, g) {
      prox= "<style>@keyframes ondaProximamente {0%   { transform: scale(0.95); opacity: 0.7; } 50%  { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.7; } } .proximamente-onda { display: inline-block; font-weight: 700; font-size: 15px; color: #ff7a00; animation: ondaProximamente 2s ease-in-out infinite; } </style><span class='proximamente-onda'>PROXIMAMENTE</span>";
      mudo= "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='20' height='20' fill='none' stroke='currentColor' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block; vertical-align:middle;'><circle cx='64' cy='64' r='56' /><path d='M36 52v24h20l16 16V36L56 52H36z' /><path d='M92 36L36 92' /></svg>";
@@ -11,7 +10,7 @@ function p1(a, b, c, d, e, f, g) {
 
 const data_peliculas1= [
      { id: "Películas1", data: [
-          p1("ZRRTLCXRrbWDd47ez3zGUj_0yP231AXe","jla6YMfkS9Q","s6tLdgWei_vbp1i3CoQ4TQ","25 BROKE GIRLS","TEMPORADA 1","","2 chicas quebradas, 2011"),
+          p1("ZRRTLCXRrbWDd47ez3zGUj_0yP231AXe","jla6YMfkS9Q","s6tLdgWei_vbp1i3CoQ4TQ","2 BROKE GIRLS","TEMPORADA 1","","2 chicas quebradas, 2011"),
           p1("vRPCjV2mHHaOAgvWtdC3D3XHjxWFAeIJ","jla6YMfkS9Q","DRhKJXSh0Y70oKzWNCMeQQ","2 BROKE GIRLS","TEMPORADA 2","","2 chicas quebradas, 2012"), 
           p1("oJy86X58WFN0bn3zNOUsUWN3_0lKlxd7","jla6YMfkS9Q","m6Ax-wcfh7scdX5lEh2GfQ","2 BROKE GIRLS","TEMPORADA 3","","2 chicas quebradas, 2013"), 
           p1("5QiWdPQsFs85UZO_eN7CboaZJ_REUDMC","jla6YMfkS9Q","IdgThuUwh87TlIZL6fUArg","2 BROKE GIRLS","TEMPORADA 4","","2 chicas quebradas, 2014"), 
@@ -43,8 +42,11 @@ const data_peliculas1= [
           p1("IDgpS3-a1OljCbiKrHGTRb9Y0V8VvZdV","3N1jJqJ9Ziw","K_c76-a7ul0miiTqgMe20A","365 DAYS THIS DAY","","","365 dias aquel dia, 2022"), 
           p1("r4X4ErLINIQFYyWMaVv5orYofTHyyrq1","PsD0NpFSADM","ok2exyWRg8JfgFbqHLojXQ","500 DAYS OF SUMMER","","","500 dias con ella 2009"), 
           p1("IU5CkIV6ek9lhAOCD3B9CKt9KAd_KfXz","qhCOAuzcQXY","LcplNXdFGragDK45_h-YKA","500 DIAS DE ESCOBAR","","","pablo escobar, 2023, sobreviviendo a escobar alias jj"),
-          p1("aVj38N1E6GUT9ZZAPsedj-5Xa_vXjyYn","AX7eViA0v8Q","NCgAVNDYYBopvdjvbVu2vQ","1942 UNKNOWN BATTLE","","","1942 la gran ofensiva, 2019"), 
           p1("0D53w0WMW2uds6KtyxMlZ8VSlQMSaks4","UrPizm6tbak","4y9zlgRjtcQyIaXzXOHrfQ","1898 LOS ULTIMOS DE FILIPINAS","","[ ESPAÑOL ]","2016"), 
+          p1("TTTmBDEhehJK8H1_YvRmPN_H7oNkwvga","kBLGsw-FcD4","V7zzsJL91NCICIJJ7AClKw","1911","","[ ESPAÑOL CHINO || INGLES ]","jackie chan, 2011, peroiz#g"),
+          p1("trc9dglvKKcsxkCXRQo0acBb2mXLekuU","gZjQROMAh_s","xlNT1aOveLI7-KiZLFQc1Q","1917","","","2011, peroiz#g"),
+          p1("OV9RMA-iNl_Xo8m-9kmN5evfGUKTNZg4","3E_fT0aTsjI","WyFy4DyiBObbVZYNXdSaNw","1922","","","2017, peroiz#g"),
+          p1("aVj38N1E6GUT9ZZAPsedj-5Xa_vXjyYn","AX7eViA0v8Q","NCgAVNDYYBopvdjvbVu2vQ","1942 UNKNOWN BATTLE","","","1942 la gran ofensiva, 2019"),
           p1("lmFPCLSZzTxCPJFYxx2B9_XwQ4BVdq17","9ooDeS4Ep5Q","VAxusfWLrgwfBaaMwrnSvQ","2012","","","2009"), 
           p1("b1vzis43FOBX9FF5z7fa2ly03Gimbj5E","jhVq-hmY48Q","2BLE-RmNlsW-oz8f2OGr7w","10000 B. C.","","","10000 a. c., 2008"),
            

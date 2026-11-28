@@ -1,8 +1,3 @@
-// VIDEO yqWX86uT5jM
-// https://github.com/retrostation-sys/retrostation-sys
-// cloudfiare
-// retrostationperoiz74@gmail.com
-
 function pg(a, b, c, d, e, f, g) {
      prox= "<style>@keyframes ondaProximamente {0%   { transform: scale(0.95); opacity: 0.7; } 50%  { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.7; } } .proximamente-onda { display: inline-block; font-weight: 700; font-size: 15px; color: #ff7a00; animation: ondaProximamente 2s ease-in-out infinite; } </style><span class='proximamente-onda'>PROXIMAMENTE</span>";
      mudo= "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='20' height='20' fill='none' stroke='currentColor' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block; vertical-align:middle;'><circle cx='64' cy='64' r='56' /><path d='M36 52v24h20l16 16V36L56 52H36z' /><path d='M92 36L36 92' /></svg>";
@@ -37,7 +32,8 @@ const data_peliculasG= [
            pg("A6R9SdqTcPLwaK_ys2VnPjmqrP1oGryc","aaFrYWbevHE","UL4J2GzFxFWvBCas2KJlxw","GODZILLA","","","1998, gamera rebirth, godzilla, godzilla the planet eater, godzilla vs kong"), 
            pg("YpmVopg0I1J6sBna04x-5LHYtLPJLm4P","ZkIe8xlfolU","Tx4wTlxyR9Celp-b9zHAzQ","GODZILLA THE PLANET EATER","","","godzilla el devorador de planetas, 2018, gamera rebirth, godzilla, godzilla the planet eater, godzilla vs kong"), 
            pg("uVwiMDMQIjcP0Gc7Oa0HH05l0JO9MjfW","Kqg8zLgESyQ","lUkzWFXPCHZ7ABySxoGkdg","GODZILLA VS KONG","","","2021, gamera rebirth, godzilla, godzilla the planet eater, godzilla vs kong, peroiz#g"), 
-           pg("P7LJFuYtCvu9sp1TzjR2FnWJx9saCNmK","TEACtsg1tQ4","IyRSabenDkvvpa_ZD4kstQ","GONE GIRL","","","perdida, 2014"), 
+           pg("P7LJFuYtCvu9sp1TzjR2FnWJx9saCNmK","TEACtsg1tQ4","IyRSabenDkvvpa_ZD4kstQ","GONE GIRL","","","perdida, 2014"),
+           pg("SgOS3Xcjfb2m8Z5ineiDJn0AOFH1dk6_","BjAn02ynpSg","Oh-sfCrWl46Ptz9wZiemzA","THE GOLD RUSH","","","charlie chaplin, la quimera de oro, 1925, peroiz#g"),
            pg("tn-MHD41h3K8UM_ENF-wM55s-GXfqpsL","9a4M-Em-aqM","O2C_TyKnccgDnVgbOeiFoQ","GOLDBEAK","","","entre picos y plumas, 2021, peroiz#g"), 
            pg("3wlayS4S1AG2S_vLAoieSpueWiGcsquc","H0qahz8NI0Q","5R9DGttp4BlsmrhL5UnP-A","GOOD LUCK CHARLIE!","TEMPORADA 1","","buena suerte charlie, 2010"),
            pg("aLyqHz-_sg5SjlcrvMbHcbFHh5PvKChx","H0qahz8NI0Q","5R9DGttp4BlsmrhL5UnP-A","GOOD LUCK CHARLIE!","TEMPORADA 2","","buena suerte charlie, 2011"),
