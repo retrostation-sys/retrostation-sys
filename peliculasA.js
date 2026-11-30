@@ -1,4 +1,3 @@
-// VIDEO yqWX86uT5jM
 function pa(a, b, c, d, e, f, g) {
      prox= "<style>@keyframes ondaProximamente {0%   { transform: scale(0.95); opacity: 0.7; } 50%  { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.7; } } .proximamente-onda { display: inline-block; font-weight: 700; font-size: 15px; color: #ff7a00; animation: ondaProximamente 2s ease-in-out infinite; } </style><span class='proximamente-onda'>PROXIMAMENTE</span>";
      mudo= "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='20' height='20' fill='none' stroke='currentColor' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block; vertical-align:middle;'><circle cx='64' cy='64' r='56' /><path d='M36 52v24h20l16 16V36L56 52H36z' /><path d='M92 36L36 92' /></svg>";
@@ -11,7 +10,7 @@ function pa(a, b, c, d, e, f, g) {
 
 const data_peliculasA= [
      { id: "PelículasA", data: [
-          pa("nF3N6Fhq5HyNXm84T9RlU1rkEq6_8jk9","6MzJkz7lzg8","qiik6TSH3IhOBZ-J4AqXJA","A BOY NAMED CHARLIE BROWN","","","un niño llamado charlie brown, 1969, snoppy, charlie brown, peanuts, a boy named charlie brown, the charlie brown and snoopy show"),
+          pa("nF3N6Fhq5HyNXm84T9RlU1rkEq6_8jk9","6MzJkz7lzg8","qiik6TSH3IhOBZ-J4AqXJA","A BOY NAMED CHARLIE BROWN","","","un niño llamado charlie brown, 1969, snoppy, charlie brown, peanuts, a boy named charlie brown, the charlie brown and snoopy show, i want a dog for christmas charlie brawn"),
           pa("HZznjYYXmwaOdcZHx6JSAXpXRRd4ELiE","yPPycZo8H7c","3V_JEGPsj-7PKvBpZKjvew","A BRIDGE TOO FAR","","","un puente muy lejano, 1960, peroiz#g"),
           pa("RHgNLG2JE43LkaKNVNSgjXSXPqFbucPO","z50PjmZYS4A","UxP8gLvCCz28xiB8kyPrJw","A BRONX TALE","","","una historia del bronx, 1993, peroiz#g"),
           pa("RNTRI4twVd75Shysh4NbciAP8L66GMqi","v3TCRX9TDXE","ZnOviSPaNhZ_rziOC_13Zg","A CURE FOR WELLNESS","","","la cura siniestra, 2016"),

@@ -1,4 +1,3 @@
-// VIDEO yqWX86uT5jM
 function pc(a, b, c, d, e, f, g) {
      prox= "<style>@keyframes ondaProximamente {0%   { transform: scale(0.95); opacity: 0.7; } 50%  { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.7; } } .proximamente-onda { display: inline-block; font-weight: 700; font-size: 15px; color: #ff7a00; animation: ondaProximamente 2s ease-in-out infinite; } </style><span class='proximamente-onda'>PROXIMAMENTE</span>";
      mudo= "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='20' height='20' fill='none' stroke='currentColor' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block; vertical-align:middle;'><circle cx='64' cy='64' r='56' /><path d='M36 52v24h20l16 16V36L56 52H36z' /><path d='M92 36L36 92' /></svg>";
@@ -50,7 +49,7 @@ const data_peliculasC= [
            pc("RQWLcvWyNvT8gq3bm1PVAsu94DBH0C-D","TdKNJr7vyUw","XSQgBFEUxC7CsWJIOZv_mA","EL CHAPO","TEMPORADA 1","","2017"),
           pc("r1rz_4aOJX9ils_ygifTP6PuNZQdJfcF","7k0NWp5ZOns","XSQgBFEUxC7CsWJIOZv_mA","EL CHAPO","TEMPORADA 2","","2017"),
           pc("PgwxEfY1M8zhBDaqM2WSzxCPS3_AfbMz","sPOzg_AXM4","XSQgBFEUxC7CsWJIOZv_mA","EL CHAPO","TEMPORADA 3","","2018"),
-           pc("s8F9lN90c9OXJ3VmDC3KSVDY6LohphXm","_AswL5MxigI","z6OpsbX4oWV8ITtX5E-qrA","THE CHARLIE BROWN AND SNOOPY SHOW","TEMPORADA 1","","el show de charlie brown y snoopy, 1983, snoppy, charlie brown, peanuts, a boy named charlie brown, the charlie brown and snoopy show"),
+           pc("s8F9lN90c9OXJ3VmDC3KSVDY6LohphXm","_AswL5MxigI","z6OpsbX4oWV8ITtX5E-qrA","THE CHARLIE BROWN AND SNOOPY SHOW","TEMPORADA 1","","el show de charlie brown y snoopy, 1983, snoppy, charlie brown, peanuts, a boy named charlie brown, the charlie brown and snoopy show, i want a dog for christmas charlie brawn"),
            pc("sSoJJpD6CSzez5uu0cxaE06IeSACKTru","yFzSe2Nuys4","kcjXOAuOGd2cBJ6F9jpnlg","CHEETAHS UP CLOSE WITH BERTIE GREGORY","","","guepardos en primer plano con bertie gregory, 2026"), 
            pc("adhThNg4VomWVF0SeGThYAnTCno4Zd-R","c7ptH4YsMM4","xD3JmEphGScA4mlxFtnDBw","CHICKEN LITTLE","","","2005"), 
            pc("oMiFuC68JFmkWiqVgpOqB73hBJZzICIU","AEOfT7hUcDs","hXGpvdLloclofqrrP04kSA","CHICKEN RUN","","","pollitos en fuga, 2000"), 

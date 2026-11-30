@@ -1,4 +1,3 @@
-// VIDEO yqWX86uT5jM
 function pd(a, b, c, d, e, f, g) {
      prox= "<style>@keyframes ondaProximamente {0%   { transform: scale(0.95); opacity: 0.7; } 50%  { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.7; } } .proximamente-onda { display: inline-block; font-weight: 700; font-size: 15px; color: #ff7a00; animation: ondaProximamente 2s ease-in-out infinite; } </style><span class='proximamente-onda'>PROXIMAMENTE</span>";
      mudo= "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128' width='20' height='20' fill='none' stroke='currentColor' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block; vertical-align:middle;'><circle cx='64' cy='64' r='56' /><path d='M36 52v24h20l16 16V36L56 52H36z' /><path d='M92 36L36 92' /></svg>";
@@ -23,6 +22,7 @@ const data_peliculasD= [
           pd("WSUz5XkMIY7xJY1ZHamTy5JA9o_mycP0","4i6ZePa8jz4","mxf_hXe6Vbqcr7XP9ah5dg","DEADPOOL 2","","","2018"),
           pd("tzGAuqbhbsq8EyVjcrTUqeRMB8u-hH7G","cuJiuqv4Kp0","RyxQCw7mtROKXzi6w6qqtQ","DEAR DICTATOR","","","querido dictador, 2017"),
           pd("DtUD48M1-Ye22ZQ3dvQuK-lAON6qAb9b","Bt3D3Ca9nww","yE25DYXEEV7W5iUDS_ihsg","DEATH NOTE","TEMPORADA 1","","2006"),
+          pd("SptsS_AHu06qsG8lZwY2wGZr1ojsvwnT","e2pG7Ut8R8w","M3zC0wMYGk9ElB22W9-KTA","THE DEATH OF ROBIN HOOD","","","la muerte de robin hood, 2006, peroiz#g"),
           pd("TMUq1XzEyyCe6L_uXMLZsltbfIQF_R7D","X4jKEFMvES4","IL75hmsn6z8rlhnGFQ6shg","DEATH RUMBLE","","","pelea mortal, 2023"), 
           pd("dSR18-74vwl-_T9CqIgzwz2HBnRXxk2H","XQfeoRLvfqU","M-3f5S-FdmybwodLEczYEA","DEFENDING JACOB","TEMPORADA 1","[ INGLES || ESPAÑOL ]","defender a jacob, 2020"),
           pd("IGDSbBmP0KBqBaBnMn0QExaajz8wqwbD","yGAktL45XNQ","L9zlQydTaKjpgNgX-M6MpQ","DELIVERY MAN","","","Vince Vaughn, una familia numerosa, 2013"),

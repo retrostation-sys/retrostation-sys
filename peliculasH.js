@@ -10,7 +10,7 @@ function ph(a, b, c, d, e, f, g) {
 
 const data_peliculasH= [
      { id: "PelículasH", data: [
-          ph("8GYZU4VQKlSpmdPq_jINr_Btstm7Jr9S","s2-1hz1juBI","fRz6D7ZKffbZEV8eES7oNg","HACKSAW RIDGE","","","hasta el ultimo hombre, 2016"), 
+          ph("8GYZU4VQKlSpmdPq_jINr_Btstm7Jr9S","s2-1hz1juBI","4toBXWrZm45a1DJk5uQ1nA","HACKSAW RIDGE","","","hasta el ultimo hombre, 2016, peroiz#g"), 
            ph("qmjEwgk6AQmG0hq0mU2q3US1kLNIAMnW","zvGPnW7qHfA","FN_rFh2VneggayiDnH5v9A","HALF A LOAF OF KUNG FU","","","la furia de la serpiente 1978"), 
            ph("Qy4B3A_e4Yy8IOf7MgQNPh_v2491snwQ","oVgtguYmNBg","xrCUjk0qioJQOcjWV8gQ3w","HALLOWEEN","","","Halloween La Noche De Todas Las Brujas, 1978"), 
            ph("s1CddFYp2VryLpJRPDqstVRFbaeORM4l","HSEJnHsdR8M","rYDz9GBcX7-jhpbvefuxRw","HALLOWEEN","","","La Noche De Halloween, 2018"), 
