@@ -10,7 +10,7 @@ function pa(a, b, c, d, e, f, g) {
 
 const data_peliculasA= [
      { id: "PelículasA", data: [
-          pa("nF3N6Fhq5HyNXm84T9RlU1rkEq6_8jk9","6MzJkz7lzg8","qiik6TSH3IhOBZ-J4AqXJA","A BOY NAMED CHARLIE BROWN","","","un niño llamado charlie brown, 1969, snoppy, charlie brown, peanuts, a boy named charlie brown, the charlie brown and snoopy show, i want a dog for christmas charlie brawn"),
+          pa("nF3N6Fhq5HyNXm84T9RlU1rkEq6_8jk9","6MzJkz7lzg8","qiik6TSH3IhOBZ-J4AqXJA","A BOY NAMED CHARLIE BROWN","","","un niño llamado charlie brown, 1969, snoopy, charlie brown, peanuts, marcie"),
           pa("HZznjYYXmwaOdcZHx6JSAXpXRRd4ELiE","yPPycZo8H7c","3V_JEGPsj-7PKvBpZKjvew","A BRIDGE TOO FAR","","","un puente muy lejano, 1960, peroiz#g"),
           pa("RHgNLG2JE43LkaKNVNSgjXSXPqFbucPO","z50PjmZYS4A","UxP8gLvCCz28xiB8kyPrJw","A BRONX TALE","","","una historia del bronx, 1993, peroiz#g"),
           pa("RNTRI4twVd75Shysh4NbciAP8L66GMqi","v3TCRX9TDXE","ZnOviSPaNhZ_rziOC_13Zg","A CURE FOR WELLNESS","","","la cura siniestra, 2016"),
@@ -31,6 +31,7 @@ const data_peliculasA= [
           pa("sJpqbENS6j0IUznnJNUV8og-1daWiX3o","cq0m15Sip0g","L0-7Cfl-YdYGdP_1mhqUUg","A TRAVES DEL MAR","","","a traves del mar, 2023"),
           pa("kq8OQxLSc_4vQx78toSO0xs4SqMYyc6D","cOMRJy1_vJA","-s4Jrze5s4n1TqumvrCFoQ","A VOLAR JOVEN!","","","mario moreno cantinflas, a volar joven, 1947"),
           pa("HqHeHiEEho6L0XO4kxjxpVwPkSCHkv7E","8Qcgo0Ep0C4","xpmfXWR61S4oGWC2qvw6_Q","A WHISKER AWAY","","","amor de gata, 2020"),
+          pa("Yk0o3Q-rnR-aGVBDz7ZLV1V6HDnx6oyA","u-mqYt3md7Y","L9AI8bqIQXzuSXykumd1gw","A WOMAN OF PARIS",mudo+"[ ING || ESP ]","YOUTUBE","Una Mujer De Paris, 1923, peroiz#g"),
           pa("j3qIijsnJYVeTFE5ZraxmsMlAKWEfcK-","q03DhtMW_qE","dIm5VmhyJ6BmpM4sW-m8_g","A. D. THE BIBLE CONTINUES","TEMPORADA 1","","biblia, a. d. la biblia continua, 2015"),
           pa("pHeZZCt9N2dWxqGxr8nuJSSYAwXIJTme","_19pRsZRiz4","VDGZfG1v8fhe2P2zEF5FEA","A. I. ARTIFICIAL INTELLIGENCE","","","i. a. inteligencia artificial, 2001"),
           pa("flKEYJ_2no8q5iuGHJgjqZLesnUFqJx-","22sIQyPqRsY","NT-KUpuUKLIppuhba70CGQ","A. X. L.","","","2018"),
@@ -79,7 +80,7 @@ const data_peliculasA= [
           pa("mb-rSC0BL_YwG_OuThOuK2Oox6aHF3ds","5DPTNSFHH_w","kecHbhjqb5GepzwupJAvMg","ALADDIN","","","will smith, aladdin, 2019"),
           pa("W8I4w0_usbmNyiYi_vu6oNfly5bTHE0q","PA-h3-0wheo","Yn1rbUNJUKQVKynpra68_A","ALICE IN WONDERLAND","","","alicia en el pais de las maravillas, 1940, alice in wonderland, alice through the looking glass"), 
           pa("2svpnOA8T7Rj53Fg4sXkYI4JKjsUYcP6","5aTMU12s-9g","B9gytCarp9Z0RfSbkskyIQ","ALICE IN WONDERLAND","","","johnny deep, mia wasikowska, helena bonham carter, anne hathaway, alicia en el pais de las maravillas. 2010, alice in wonderland, alice through the looking glass"),
-          pa("iJBmKtVWXBCc6zcT23rB7eTTHR4ELC2B","","lpr_BYUfWoAqxSlixXVFGQ","ALICE THROUGH THE LOOKING GLASS","","","johnny deep, mia wasikowska, helena bonham carter, anne hathaway, Sacha Baron Cohen, alicia a traves del espejo, 2016, alice in wonderland, alice through the looking glass"),
+          pa("ZOmuoEfu3Zu5tFiLWXeCfClvv6l2Lytp","","lpr_BYUfWoAqxSlixXVFGQ","ALICE THROUGH THE LOOKING GLASS","","","johnny deep, mia wasikowska, helena bonham carter, anne hathaway, Sacha Baron Cohen, alicia a traves del espejo, 2016, alice in wonderland, alice through the looking glass"),
           pa("YGdhVsiZszMUllao99ovdJveC-Ppsjpk","Eu9ZFTXXEiw","_1w__NspXZcLqL42Ax0APA","ALIEN","","","alien el octavo pasajero, 1979, alien, aliens, alien³, alien resurection, alien covenant, alien romulus, alien earth"),
           pa("_3iui4LC6M04ueY6zEQ4mtoVjf1OwA6J","Rfmq2PGjrko","HJY1ZkAF-jOwSgmTZKX69g","ALIENS","","","alien 2 el regreso, 1986, alien, aliens, alien³, alien resurection, alien covenant, alien romulus, alien earth"), 
           pa("emQa-1b1aFs_aai2RhU1onfd-2BwJ8Vp","Ipv1y-Phi7A","2XXlIw18cs2Xh0s92UJNtA","ALIEN³","","","alien 3, 1992, alien, aliens, alien³, alien resurection, alien covenant, alien romulus, alien earth"),
@@ -92,6 +93,7 @@ const data_peliculasA= [
           pa("DarMOj227HnoknyfnyTI2y2YO6wpHngD","N3E1jwi8uwc","zq1YMc4C6GkrVjggiLVXFA","ALIEN AGENT","","[ ESPAÑOL ]","agente alien, 2007"),
           pa("drt3tp7kg0yRtMFW7phv2btv07wezu8j","bE__oBVuzSw","hUwrayvihp1BLxPDWHzS-A","ALIEN WARFARE","","","2019"),
           pa("Ize-5fkyGCi1m0xNJEQBInqFSOc48x9q","w7pYhpJaJW8","D65lDx_vxfW5o-eDfM8_yQ","ALITA BATTLE ANGEL","","","alita angel de batalla, 2019"), 
+          pa("drl4M6luSQ6jjf_3Z_v-jxY9G_lJ0x9k","wI5xaum_HlA","P9vYUIotQPBlbFZnJvYTeg","ALL QUIET ON THE WESTERN FRONT","","","Sin Novedad En El Frente, 1930, peroiz#g"),//☆
           pa("aRszSpNYk8mBuk9F8OOTA3qV6bUBt8_A","0f1_fbdB6RQ","mia8ZGM_iq9hL1gPv65MGA","ALLIED","","","brad pitt, aliados, 2016"), 
           pa("4lS15Wvr3dgP053u98NeCtGDRDr0G1Oj","tJk5yw7FIzk","X-rVGgucQYoEE96wluUKWg","ALMIGHTY ZEUS","","","el poderoso zeus, 2022"),
           pa("X--qFCVuxMPry82UfdTE1sbiMtN4Ii0m","qKh-uufIh9w","HDu1Qkuk1E1LjIlNFOQ2zg","ALONG WITH THE GODS THE LAST 49 DAYS","","","junto a los dioses los ultimos 49 dias, 2018, along with the gods the last 49 days, along with the gods the two worlds"), 
@@ -100,6 +102,9 @@ const data_peliculasA= [
           pa("eciBpK6HsbbCdQrj-tvzwJ-ahNxlApHo","HmDxxoFslzs","Vx6FYNQJxTPiTNdLEk6gKw","ALTERED CARBON RESLEEVED","","","altered carbon reenfundados, 2020"), 
           pa("d2oMi2g5Vz04iwnXI41x2BhGxl06UBM1","xA6cOSEZhzM","MypeAd-h2cAddu2RD2fOAA","ALVIN AND THE CHIPMUNKS THE ROAD CHIP","","","alvin y las ardillas aventura sobre ruedas, 2015"),
           pa("KCJg_CXo03hOql73ydCyr7gTs2f4Cje7","bGHyRxaT_9o","9jHfXMu6lrtk9R4_HHUPkw","AMERICAN BEAUTY","","","belleza americana, 1999, peroiz#g"),
+          pa("eD5pkFy-YrtHdg28MhKWnoH1ZKdmGJAe","ITvaGOl0g2k","cd4i8_gap-enElrLDGOhpg","AMERICAN CRIME STORY","TEMPORADA 1","","2016, peroiz#m"),
+          pa("EiiY6FHObzS11X87nVxxLLSHIvKaLZ8K","HSFhcYp-kZM","","AMERICAN CRIME STORY","TEMPORADA 2",prox,"2018"),
+          pa("DF57ZUS3NJzE5MpBNEqA30469-iZV8bT","OzbSyS7lYM4","","AMERICAN CRIME STORY","TEMPORADA 3",prox,"2021"),
           pa("9JkvkQ-UmGfsGhfhYWbFkApdpE1pg2HV","3fKNf5dLA_M","NgYB8Y5Rp5qXvYgWMYwcLQ","AMERICAN DAD!","TEMPORADA 1","","un agente de familia, 2005"),
           pa("u2F4tDTRuC2eSDbf2KLoD1Z4UNHVUo5d","3fKNf5dLA_M","NgYB8Y5Rp5qXvYgWMYwcLQ","AMERICAN DAD!","TEMPORADA 2","","un agente de familia, 2005"),
           pa("nhBEZ81zk6GQQ2wHz9NBpOf-MSfhkoFA","3fKNf5dLA_M","NgYB8Y5Rp5qXvYgWMYwcLQ","AMERICAN DAD!","TEMPORADA 3","","un agente de familia, 2006"),
@@ -156,7 +161,6 @@ const data_peliculasA= [
           pa("_ucqN3a19txSl4R7rhN1c1qK4HRji5UZ","gTNVXQ-GgFw","-cN5ZVktYw8jZlrt65Mo2w","ARE WE DONE YET ?","","","ice cube, una casa patas arriba, 2007"),
           pa("YD4BVqYefjGTM-OGQ-vVKa7-z6oh75Yj","zDCPJ3FH8hA","q4u_WaeCyAuAHNITwkc05g","THE ARISTOCATS","","","los aristogatos, 1970"),
           pa("HlU-BUvCbA_iuHuz5D9PPzge6BZ5sIEr","AwH0qJC3AUw","bYDB4IbX0JyxorQZal_2ig","ARMOR","","","Sylvester stalone armadura, 2024"),
-          pa("p0HXwLNF2Zm3K5-lLafp-tLYGsK05KRZ","UHZQEtG8xYo","nmQ6d7JHQnVNaRRdBhe_cA","ARMY OF DARKNESS","","","el ejercito de las tinieblas, el despertar del diablo 3, 1992 the evil dead, evil dead 2, evil dead 3, army of darkness, evil dead, evil dead rise, evil dead burn"),
           pa("ZXLrW_e_nlcpaaFmKDQ2C7NV1DC3_-m8","0mvK6P2vr_o","bEfwl9db24IlwyBReyQwjQ","AROUND THE WORLD IN 80 DAYS","","","jackie chan, steve coogan, cecile de france, owen wilson, Arnold Schwarzenegger, la vuelta al mundo en 80 dias, 2004"),
           pa("lTtaMhwoeDN7vPx270a6MShu3eNkJ1lz","vjiCO8k6Jhg","tbtw7NARTup9O2ETWN_fcw","AROUND THE WORLD IN EIGHTY DAYS","","","mario moreno cantinflas, la vuelta al mundo en 80 dias, 1956"),
           pa("i32CgYUHudtJFnNNLXp8CsggxmhbujIu","7tk-WZSqIGQ","JmTNX9wGyy9_1ax5wrdbDg","ARTHUR CHRISTMAS","","","operación regalo, 2011"), 
@@ -169,7 +173,8 @@ const data_peliculasA= [
           pa("V8hoXiVZL4IBNleSJINyr0_AMIcG5Q2x","JEOZc3R3Ej4","8jZcXU9maXBvpsAffcXG3A","ATLANTIS MILO\'S RETURN","","","atlantis el regreso de milo, 2003"),
           pa("qHbrEJeETM68IjdwYSi3xN0hSiCWMj79","TESYD2hkt5M","Sp3MpMsJIf2gGXIMwYoZnw","AUSTIN POWERS INTERNATIONAL MAN MISTERY","","","austin powers el super agente, 1997, austin powers international man mistery, austin powers the spy who shagged me, austin powers in goldmember"), 
           pa("463xh7Tt2f71apemQkskn2fZwVexOg3r","_vJdXx-w0Ug","EDzaUGdOL8URyZ1abCoZuA","AUSTIN POWERS THE SPY WHO SHAGGED ME","","","austin powers el espia seductor, 1999, austin powers international man mistery, austin powers the spy who shagged me, austin powers in goldmember"),
-          pa("FFezjnqXgeha54U2No3EMF7Ee7h3RT5U","XROEPkzyCRg","FBwtj4ASh2tpj_nC3V4pQQ","AUSTIN POWERS IN GOLDMEMBER","","","austin powers en goldmember 2002, austin powers international man mistery, austin powers the spy who shagged me, austin powers in goldmember"), 
+          pa("FFezjnqXgeha54U2No3EMF7Ee7h3RT5U","XROEPkzyCRg","FBwtj4ASh2tpj_nC3V4pQQ","AUSTIN POWERS IN GOLDMEMBER","","","austin powers en goldmember 2002, austin powers international man mistery, austin powers the spy who shagged me, austin powers in goldmember"),
+          pa("TPmhletdIIhVKCIWL5URzqJpactx3dDc","7DyovMTeOjM","amW8DZoR2wGnp34cDBv-Sw","AUTUMN IN NEW YORK","","","Winona Ryder, Richard Gere, Otoño en Nueva York, 2000, peroiz#g"),//☆
           pa("45haAwzsQ9eKm4tv_Bw--hjfGeKIR6r3","5PSNL1qE6VY","vB6tPpyv2iBm0rpz5oQEbw","AVATAR","","","avatar, 2009, avatar the way of the water"), 
           pa("Emd7526pHZPKtjJ7rcKqGqVA7eONTEBx","d9MyW72ELq0","8cPK68YoSkk5dfZPAaLSxQ","AVATAR THE WAY OF WATER","","","avatar el camino del agua, 2022"), 
           pa("05-MaYFXw6w5EU_G21IhmPxNd-IzrSgY","ByAn8DF8Ykk","HZFWdAq1BTjFx_bIxaTF0g","AVATAR THE LAST AIRBENDER","TEMPORADA 1","","avatar la leyenda de aang, 2024"),

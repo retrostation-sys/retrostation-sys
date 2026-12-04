@@ -62,6 +62,8 @@ const data_peliculasD= [
            pd("ZUS1iRd3d7n11MygEYSthn4LE0x58YVs","lF3S6CcCPRY","5fYVzmZcmgUK7WBpACy97w","DON QUIJOTE CABALGA DE NUEVO","","","mario moreno cantinflas,1973"), 
            pd("7UcKlP-TgRYFpIrBE4KZjXPp_vGtC0nw","9Dda63FuCNk","9UAP-o3c805AtTIWqEYgBg","DON\'T LOOK AT DEMON","","","no mires al demonio, 2022"), 
            pd("3-PPdQmkyDbt_HJ9n8rVoFidQreuFZfy","ilpr8PsNNQM","qhTTZyWl-wQfT3yzyJJY1A","DOS CRIADOS MALCRIADOS","","","marco antonio campos viruta, Gaspar henaine capulina, 1960"), 
+           pd("FJUhrhfjzRHGsA9viRgn_z0rUFn0ODSD","UR1xkIKqHpg","9MdPSCk5jDlKDHjFubRy8w","DOS MONJES","","","1934, peroiz#g"),
+           pd("pwdspbI_ljULZZOKtQbBJalIF6cgJTzb","cmJncTKe9s8","tXSaKVRPAhQB-yJ3Y2u8NQ","DRACULA","","YOUTUBE","1931, peroiz#g"),
            pd("0lNV0UKSleCoUzdlbyoapz2VDFkZ7MWP","9Hbd1QeI1Og","0qi9MKFxNSvsIsuQHTJFmg","DRAGON BALL","TEMPORADA 1","","1986"),
            pd("RS7CFJ6Zc9IX04GdS2Q1W0K26YR1B554","arEKVepnmEI","mYyZN3txUyr2W9hbaiiAKQ","DRAGON BALL Z","TEMPORADA 1","","dragon ball z, 1989"), 
            pd("M5LYiNL-acVNtFhz73-DqCCEe4gQ9Cfp","wgZ-ATUGXDw","3_gS37ejwiqrO7-fALr4rg","DRAGON BALL GT","TEMPORADA 1","","dragon ball gt, 1996"),

@@ -31,7 +31,7 @@ const data_peliculasH= [
            ph("9UwNso2AJzue1AOkkQqCSwWqaqLdoqtA","2Q-NAvcRtDo","gPYPjQ3mThhswZomqIk_GQ","HEIDI","","","2005"), 
            ph("CpRo_dJ1Y8Mg5hZ-1g9m5_0wVr5bx0Aa","gDmstiOFxyI","MMyjol_54x9CYJwZc2Gnug","HELL TEACHER NUBE","TEMPORADA 1","","Nube, El Maestro Del Infierno, 1996"), 
            ph("jNopoPW3K-9Gv9xvyOzSgquLh0RsazYH","olBLvQ26_eM","526inxW0kd8yWZggNzVBwQ","HELL FEST","","","juegos diabolicos, 2018"),
-           ph("p3oRx56TLm-h1dII2jsGhS3XAPx1Qi3b","IRUYYRONzIs","-uIEmirX8oEc3KS9M8mPSQ","HELLO! SANDYBELL","TEMPORADA 1","","¡Hola! Sandybell, 1981"), 
+           ph("p3oRx56TLm-h1dII2jsGhS3XAPx1Qi3b","IRUYYRONzIs","veoYSmtbE_HwtOrnrPULeg","HELLO! SANDYBELL","TEMPORADA 1","","Hola! Sandybell, 1981, peroiz#m"), 
            ph("SVZfMc2KtYtQfsusWf89p2LAzeowD4mH","8mOn4h0lgKQ","xP4bX9Tj-gq9l-ybND4GFQ","HELLRAISER","","","puerta al infierno, 1987"),  
            ph("3J6VIpoIJkLdMAgGnLlCIg5362etHcX6","8-V09016mME","z-aiAbAh5630AaX3aJaC5g","HELLRAISER 2","","","puerta al infierno 2, 1988"),
            ph("KSqktmhemLhS0yu17yD15VumTFpYwhrd","CbGozPL5BeA","QzPQGzs3YPUmEalzLi_ufQ","HELLRAISER 3 HELL ON EARTH","","","Puerta al infierno 3, 1992"),
