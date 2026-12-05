@@ -92,6 +92,7 @@ const data_peliculasC= [
            pc("BcGBDMFMADiZuWqauBOoSM6ifGIWtD0a","buvyfKvVWbM","","CRIMINAL RECORD","TEMPORADA 2",prox,"2026"),
            pc("uFCTz55f25jwU51slhfQn_otAbbs0-3Q","lNk1XIejGRA","6-CIHqHVoNDCLi9CWbNqDA","THE CROODS","","","2013, the croods, the croods 2 a new age"),
            pc("55nhxBquM1HxW1c8DASK_ON8486x723h","XUN5EEDwHcI","ujNuFeD7OshzMfkPQQwyoA","THE CROODS 2 A NEW AGE","","","los croods 2 una nueva era, 2020, the croods, the croods 2 a new age"), 
+           pc("kRRmcZl6KUQKoK7gQ7YhqdOnQDpo2Soo","Rs49eRHFD9c","","CRYSTAL LAKE","TEMPORADA 1",prox,"lago cristal, 2026, friday the 13th, viernes 13, freddy vs jason"),
            pc("bB1y8LVu3ipn-rxeGibmB5ld0coAqEUb","Esjc0rPj3K4","JdwcmeLsW180kDtbaIBHaw","CUBE","","","el cubo, 1997"), 
            pc("KbNECk5UBD3p5yjs0slUINIT1wSxQ0Wu","4INwx_tmTKw","Q9yqp2hNETeU3WLy_xK3Xg","CUERDAS","","","2013, peroiz#g"),
            pc("EHQw2k_tOjPgLl4rTQ243S_PXn3-D2z8","1j8SqM7k--Y","LfSQojWMiZi8wabhZ1xc7g","CUESTA ABAJO","","","1934, peroiz#g"),

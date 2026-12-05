@@ -49,7 +49,7 @@ const data_peliculas1= [
           p1("pb7VdmkxtgEU6cYGpQ8w4n13cN5MwtxO","pZas9hNZIZs","B2VleLA1s8_wAZmC9jaNiA","1923","TEMPORADA 1","","2022, peroiz#g"),
           p1("15TQ9G40kiTlvlzA7EFUjPK0gf0wt3lf","ZE_MzBIMz50","EmAOFGOT-60Ym4SA8CxTCA","1923","TEMPORADA 2","","2025, peroiz#g"),
           p1("aVj38N1E6GUT9ZZAPsedj-5Xa_vXjyYn","AX7eViA0v8Q","NCgAVNDYYBopvdjvbVu2vQ","1942 UNKNOWN BATTLE","","","1942 la gran ofensiva, 2019"),
-          p1("lmFPCLSZzTxCPJFYxx2B9_XwQ4BVdq17","9ooDeS4Ep5Q","VAxusfWLrgwfBaaMwrnSvQ","2012","","","2009"), 
+          p1("PLMycb6o1na1455KchYREJmuuofsrXEY","9ooDeS4Ep5Q","Pim5vvpZoxFu0aopgTQWVw","2012","","","2009, peroiz#m"),
           p1("b1vzis43FOBX9FF5z7fa2ly03Gimbj5E","jhVq-hmY48Q","2BLE-RmNlsW-oz8f2OGr7w","10000 B. C.","","","10000 a. c., 2008"),
            
            
