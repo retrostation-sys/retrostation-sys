@@ -75,7 +75,8 @@ const data_peliculasH= [
            ph("vIWADIfYVII92ApYUaXfRObiOk9yhTwx","N7Xor_F2A0M","","HOW TO TRAIN YOUR DRAGON RACE TO DE EDGE","TEMPORADA 3",prox,"como entrenar a tu dragon carrera al borde, 2015"),
            ph("unm6nfd8ou-6ZMpCgJBNDXxo0CRXJ4kf","DD0m9t4WHEQ","Ie4kbmpryW9UMiDt4VHWog","HOW THE GRINCH STOLE CHRISTMAS","","","El Grinch, 2000)"), 
            ph("3CtEer1M0BNDH00BaaJN6P1m63tfOqes","kY3SuNvqQPw","NxOozOUDQb3gb9Fy8-LkRw","HUBIE HALLOWEEN","","","adam sandler, El Halloween De Hubie, 2020"), 
-           ph("94PVXy5UotKESw8nAettC0ALLDS1f-ZQ","s_X35NgQTAk","2iIaZU-bCQcdKLQ1cDQrkg","HUMAN CAPITAL","","","Capital Humano, 2019"), 
+           ph("94PVXy5UotKESw8nAettC0ALLDS1f-ZQ","s_X35NgQTAk","2iIaZU-bCQcdKLQ1cDQrkg","HUMAN CAPITAL","","","Capital Humano, 2019"),
+           ph("vEcvF48YZaRYdrcD9WV-g9VYLNa6wfCq","yEddsSwweyE","kKHuN39FK-4Mrqpsk-VI3Q","A HAUNTING IN VENICE","","","misterio en venecia, 2023"),
            ph("WOdY8FGykRPFkD6H9m3yfRdm6AXRaPK2","nM4iy0reaCA","w-QzK1FY28ja3sUeZz30kw","HUSTLE","","","adam sandler, Garra, 2022"),
             
 

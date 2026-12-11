@@ -67,6 +67,7 @@ const data_peliculasD= [
            pd("-EqAQ-5GXrdVko6r8TCSG7el_8K4jXKi","NprEAwYs4OQ","jSTg1OY_Ny1gyekLPxoPDg","DNA²","TEMPORADA 1","","adn2, 1994"), 
            pd("LZfSDZ_-CQJ-KKen13HxmI0sLj9EIvEN","HSzx-zryEgM","MVnlTT6d8TYX8FmqqPAfTA","DOCTOR STRANGE","","","doctor strange hechicero supremo, 2016"), 
            pd("xJHyu8qA96xFnckyT-RnH2-IsdnvmFbi","KREBGtEeW9U","zrX7oENPYvMtiuzUAmtq7g","DOCTOR STRANGE IN THE MULTIVERSE OF MADNESS","","","doctor strange en el multiverso de la locura, 2022"),
+           pd("DO7sAVRzeac4Lr-cxuUwvIT9XO7y5jp5","1pKdCHvH310","GH4J9O81WIcw-AHWOg813g","A DOG\'S WAY HOME","","","mis huellas a casa, 2019"),
            pd("XHr6dKregZEF3V62wiisMg8FHDcQzLVS","8-IceYBT584","WAuxStsfE7Kov2OAJ8tsvA","DOGMAN","","","Dogman Vida Inquebrantable, 2023, pefoiz#m"),
            pd("dBwZFN2JKLG6o1WOwUhRxx283nSsd9yz","0eYlIpS3m_E","6lhUc327f8clZfvwGcLIWA","EL DOLOR DE PAGAR LA RENTA","","","Marco Antonio Campos viruta, Gaspar Henaine capulina, 1960"), 
            pd("BTDqSjK7IorirMS98OlfcwDK2prW3P__","5HAZtloPE3I","3O33tgpO1qphmcGkDrYnmg","DOMINION PREQUEL TO THE EXORCIST","","","Dominion Precuela Del Exorcista, 2005, the exorcist, dominion prequel to the exorcist"), 

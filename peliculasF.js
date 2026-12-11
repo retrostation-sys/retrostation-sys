@@ -10,6 +10,7 @@ function pf(a, b, c, d, e, f, g) {
 
 const data_peliculasF= [
      { id: "PelículasF", data: [
+          pf("688PHXRfva-lSSvj-upXcrva52LOWH7H","X4yG51w-_bs","h6WQUSzjihpGzNmsFEi6aQ","THE FALL OF DIDDY","TEMPORADA 1","","2025, la caida de diddy, peroiz#m"),
           pf("Ct276200p6phFQx0nVcOf5fLInSMfjQp","b756FPiLlp8","WrlJ3l_x-O6NaEi6clqK-w","FANTASIA","","","1940, peroiz#g"),
           pf("Vif3N5LP2rUkHKhLRWV4WxvZWzbgNkXR","fMDAsy4_EeA","fbEijGunWAcnbCqdqitGLw","EL FANTASMA DEL CONVENTO","","","1934, peroiz#g"),
           pf("bqtipGfLqegA8hSp7mXxhK-EHlwH_JIt","32RAq6JzY-w","AAZ-bkAMx4jrxqV1TuxsyA","FAST X","","","Rápidos y Furiosos X, 2023"), 
@@ -55,7 +56,8 @@ const data_peliculasF= [
            pf("hcinVOSO6QMh6Vd8SKEe6sawCa_Lpgll","_XkhOSI8BCM","X0v7aGFl3uJWAXdNpnfmQg","FORREST GUMP","","","forrest gump, 1994"), 
            pf("qhRLngb-yxTtTf1ofDKqxOw_I-zyVrpl","7kSpfmAKy6A","p9L4zTuk-yUeN24yQ0_srw","FOUNDATION","TEMPORADA 1","","fundacion , 2021"),
            pf("kDOghiHooTsFO-6kEM1MNKs-8S3lNb_x","7kSpfmAKy6A","p9L4zTuk-yUeN24yQ0_srw","FOUNDATION","TEMPORADA 2","","fundacion , 2023"),
-           pf("xHXrhXw15E2AeLz9vGBzmkDd3YYzL27w","7kSpfmAKy6A","p9L4zTuk-yUeN24yQ0_srw","FOUNDATION","TEMPORADA 3","","fundacion , 2025"), 
+           pf("xHXrhXw15E2AeLz9vGBzmkDd3YYzL27w","7kSpfmAKy6A","p9L4zTuk-yUeN24yQ0_srw","FOUNDATION","TEMPORADA 3","","fundacion , 2025"),
+           pf("BKl_dIV1Mvhcqq2OW3M1cKD0zs3c-DJW","YP6s4xoufzg","dM0Cjas-w3JYXwcwd2y-pA","FOUR BROTHERS","","","Cuatro Hermanos, 2005, peroiz#m"),
            pf("w2zYaGKyc1wMJhQLobxUdaSbXvvBhG-D","rkE4yc0viP8","kT-hWvdC_q-5fvUsJXcKbQ","FRANKENSTEIN","","YOUTUBE","1931, peroiz#g"),
            pf("OzHrfYgcQ1PhfFLR6Hzx-MxvXdm4ZHhV","11j2wQFm-tc","S_jOlKz93Zt9wwhjCJi6Ug","FRANKENSTEIN","Frankenstein (2025)","","S3R01"), 
            pf("LqGLg9gs7rbpE9dZAdEL7K7hiiqo5hlb","BEEVk3jkyFc","ZsI7hazNO2BANI66Ocd-OQ","FREAKS","Fenómenos (2018)","","P3L01G"),
