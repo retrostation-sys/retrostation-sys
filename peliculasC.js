@@ -108,7 +108,7 @@ const data_peliculasC= [
            pc("KbNECk5UBD3p5yjs0slUINIT1wSxQ0Wu","4INwx_tmTKw","Q9yqp2hNETeU3WLy_xK3Xg","CUERDAS","","","2013, peroiz#g"),
            pc("EHQw2k_tOjPgLl4rTQ243S_PXn3-D2z8","1j8SqM7k--Y","LfSQojWMiZi8wabhZ1xc7g","CUESTA ABAJO","","","1934, peroiz#g"),
            pc("arXF7NQgX0X7aJuT3w1jY8qJm52o80C9","AqKpA_3KQRc","4ZezLFwmrAxW6I6A26Tpsw","CULT MASSACRE ONE DAY IN JONESTOWN","TEMPORADA 1","","Jonestown Masacre en la secta, 2024, peroiz#g"),
-           pa("RNTRI4twVd75Shysh4NbciAP8L66GMqi","v3TCRX9TDXE","ZnOviSPaNhZ_rziOC_13Zg","A CURE FOR WELLNESS","","","la cura siniestra, 2016"),
+           pc("RNTRI4twVd75Shysh4NbciAP8L66GMqi","v3TCRX9TDXE","ZnOviSPaNhZ_rziOC_13Zg","A CURE FOR WELLNESS","","","la cura siniestra, 2016"),
            pc("FfT1CXQXckAxHjlpmZWU90YFrSswvhNb","SW6U8D1CtbQ","r4MhWM7CgSmH8AkYQRWv9g","CUT OFF","","","aislados, 2018"), 
            pc("tcPf0QWx6NDEECm0ZkDnFHnu8_9w_qe_","mSLEXav6mIE","CYMAJ9WWWpmu8TU5Z0HJ1w","CYBORG X","","","2016"),
            
