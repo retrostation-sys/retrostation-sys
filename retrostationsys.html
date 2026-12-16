@@ -99,26 +99,26 @@
       <div>
         <label for="core-select">1. Consola (Core)</label>
         <select id="core-select">
-          <option value="nes">Nintendo (NES)</option>
-          <option value="snes">Super Nintendo (SNES)</option>
-          <option value="gba">Game Boy Advance (GBA)</option>
-          <option value="gb">Game Boy / Color</option>
-          <option value="n64">Nintendo 64 (N64)</option>
-          <option value="segaMD">Sega Genesis / Mega Drive</option>
-          <option value="psx">PlayStation 1 (PSX)</option>
-          <option value="arcade">Arcade (MAME 2003)</option>
+          <option value="nestopia">Nintendo (NES)</option>
+          <option value="snes9x">Super Nintendo (SNES)</option>
+          <option value="mgba">Game Boy Advance (GBA)</option>
+          <option value="gambatte">Game Boy / Color</option>
+          <option value="mupen64plus">Nintendo 64 (N64)</option>
+          <option value="genesis_plus_gx">Sega Genesis / Mega Drive</option>
+          <option value="pcsx_rearmed">PlayStation 1 (PSX)</option>
+          <option value="mame2003_plus">Arcade (MAME 2003)</option>
         </select>
       </div>
 
       <div>
         <label for="rom-url">2. Enlace de la ROM en Archive.org</label>
-        <input type="url" id="rom-url" placeholder="https://archive.org">
+        <input type="url" id="rom-url" placeholder="https://archive.org/download/...">
       </div>
 
       <button id="start-btn" onclick="cargarJuego()">Cargar y Jugar</button>
 
       <p class="hint">
-        El sistema convierte automáticamente los enlaces <code>archive.org/download/</code> al servidor compatible con CORS (<code>cors.archive.org/cors/</code>). Si el archivo es privado o requiere cuenta de Archive.org, descarga la ROM y súbela a tu repositorio de GitHub.
+        ⚠️ Usa enlaces directos. Para Archive.org usa: <code>https://cors.archive.org/cors/</code> al inicio del enlace.
       </p>
     </div>
   </div>
@@ -177,8 +177,8 @@
     requestAnimationFrame(pollGamepadMenu);
 
     function normalizarUrlArchive(url) {
-      // Convierte enlaces estándar de archive.org/download/ al endpoint CORS oficial
-      return url.replace(/^https?:\/\/(www\.)?archive\.org\/download\//i, "https://archive.org");
+      // ✅ CORRECCIÓN IMPORTANTE: hay que usar cors.archive.org
+      return url.replace(/^https?:\/\/(www\.)?archive\.org\/download\//i, "https://cors.archive.org/cors/");
     }
 
     function cargarJuego() {
@@ -195,18 +195,19 @@
       document.getElementById('launcher').style.display = 'none';
       document.getElementById('player-wrapper').style.display = 'block';
 
+      // ✅ PARÁMETROS CORRECTOS DE EMULATORJS
       window.EJS_player = "#game";
       window.EJS_core = core;
       window.EJS_gameUrl = finalUrl;
-      window.EJS_pathtodata = "https://emulatorjs.org";
+      window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
       window.EJS_language = "es-ES";
       window.EJS_startOnLoaded = true;
       window.EJS_fullscreenOnLoaded = true;
 
       const script = document.createElement("script");
-      script.src = "https://emulatorjs.org";
+      script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
       script.onerror = () => {
-        alert("Error al descargar EmulatorJS desde cdn.emulatorjs.org. Revisa la conexión o fecha/hora del TV Box.");
+        alert("Error al descargar EmulatorJS. Revisa la conexión o fecha/hora del TV Box.");
       };
       document.body.appendChild(script);
     }
