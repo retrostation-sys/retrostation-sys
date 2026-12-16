@@ -15,62 +15,48 @@
       overflow: hidden;
     }
 
-    /* Pantalla de menú inicial optimizada para TV */
     #launcher {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       height: 100%;
-      padding: 2rem;
-      gap: 1.5rem;
+      padding: 1.5rem;
     }
 
     .panel {
       background: #1a1d27;
       border: 2px solid #2d3343;
       border-radius: 16px;
-      padding: 2rem;
+      padding: 1.8rem;
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       display: flex;
       flex-direction: column;
-      gap: 1.2rem;
+      gap: 1rem;
       box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
-    h1 {
-      font-size: 1.8rem;
-      text-align: center;
-      color: #38bdf8;
-    }
+    h1 { font-size: 1.6rem; text-align: center; color: #38bdf8; }
 
     .status-bar {
       background: #12151e;
-      padding: 0.75rem 1rem;
+      padding: 0.7rem 1rem;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       text-align: center;
       color: #94a3b8;
       border: 1px solid #262b38;
     }
-    .status-bar.connected {
-      color: #4ade80;
-      border-color: #166534;
-    }
+    .status-bar.connected { color: #4ade80; border-color: #166534; }
+    .status-bar.error { color: #f87171; border-color: #991b1b; background: #2a1215; }
 
-    label {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 0.3rem;
-      display: block;
-    }
+    label { font-size: 0.9rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.3rem; display: block; }
 
     select, input, button {
       width: 100%;
-      padding: 0.9rem 1rem;
-      font-size: 1.05rem;
+      padding: 0.85rem 1rem;
+      font-size: 1rem;
       border-radius: 10px;
       border: 2px solid #334155;
       background: #0f172a;
@@ -78,7 +64,6 @@
       outline: none;
     }
 
-    /* Resaltado visible al navegar con control remoto o D-Pad */
     select:focus, input:focus, button:focus {
       border-color: #38bdf8;
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
@@ -89,50 +74,37 @@
       border-color: #0284c7;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 0.5rem;
-      transition: transform 0.1s ease, background 0.2s ease;
     }
-    button:hover, button:focus {
-      background: #0369a1;
-      transform: scale(1.01);
+    button:hover, button:focus { background: #0369a1; }
+
+    .btn-secondary {
+      background: #334155;
+      border-color: #475569;
     }
 
-    .help-text {
-      font-size: 0.85rem;
-      color: #94a3b8;
-      line-height: 1.4;
-    }
-
-    /* Contenedor del emulador a pantalla completa */
-    #player-wrapper {
-      display: none;
-      width: 100vw;
-      height: 100vh;
-    }
-    #game {
-      width: 100%;
-      height: 100%;
-    }
+    #player-wrapper { display: none; width: 100vw; height: 100vh; }
+    #game { width: 100%; height: 100%; }
   </style>
 </head>
 <body>
 
-  <!-- Interfaz de carga -->
   <div id="launcher">
     <div class="panel">
       <h1>Consola Web TV Box</h1>
       
       <div id="gamepad-status" class="status-bar">
-        Control Bluetooth: Esperando conexión (presiona un botón en tu mando)...
+        Control Bluetooth: Presiona un botón en tu mando para activar...
       </div>
 
+      <div id="error-box" class="status-bar error" style="display: none;"></div>
+
       <div>
-        <label for="core-select">1. Selecciona la consola (Core)</label>
+        <label for="core-select">1. Consola (Core)</label>
         <select id="core-select">
           <option value="nes">Nintendo (NES)</option>
           <option value="snes">Super Nintendo (SNES)</option>
           <option value="gba">Game Boy Advance (GBA)</option>
-          <option value="gb">Game Boy / Game Boy Color</option>
+          <option value="gb">Game Boy / Color</option>
           <option value="n64">Nintendo 64 (N64)</option>
           <option value="segaMD">Sega Genesis / Mega Drive</option>
           <option value="psx">PlayStation 1 (PSX)</option>
@@ -141,103 +113,93 @@
       </div>
 
       <div>
-        <label for="rom-url">2. URL directa de la ROM (.nes, .sfc, .gba, .zip, etc.)</label>
-        <input type="url" id="rom-url" placeholder="https://ejemplo.com" required>
+        <label for="rom-url">2. URL directa de la ROM (con soporte CORS)</label>
+        <input type="url" id="rom-url" placeholder="https://githubusercontent.com">
       </div>
 
-      <button id="start-btn" onclick="iniciarEmulador()">Cargar y Jugar</button>
+      <button id="start-btn" onclick="verificarYCargar()">Cargar desde URL</button>
 
-      <p class="help-text">
-        <strong>Mapeo de botones:</strong> Una vez iniciado el juego, mueve el cursor o presiona el botón de menú de EmulatorJS (ícono de control en la barra inferior) para reasignar cada botón de tu mando Bluetooth.
-      </p>
+      <div>
+        <label for="rom-file">O cargar archivo ROM desde el TV Box / USB:</label>
+        <input type="file" id="rom-file" onchange="cargarArchivoLocal(event)">
+      </div>
     </div>
   </div>
 
-  <!-- Contenedor de EmulatorJS -->
   <div id="player-wrapper">
     <div id="game"></div>
   </div>
 
   <script>
-    // Detección en tiempo real del control Bluetooth mediante Gamepad API
     const statusEl = document.getElementById('gamepad-status');
+    const errorBox = document.getElementById('error-box');
+
+    if (window.location.protocol === 'file:') {
+      mostrarError("Aviso: Estás abriendo el archivo como 'file://'. Algunos navegadores de TV Box bloquean la red en modo local; súbelo a un servidor web (ej. GitHub Pages) o usa un servidor HTTP local.");
+    }
 
     window.addEventListener("gamepadconnected", (e) => {
       statusEl.textContent = `Control conectado: ${e.gamepad.id}`;
       statusEl.classList.add('connected');
     });
 
-    window.addEventListener("gamepaddisconnected", () => {
-      statusEl.textContent = "Control Bluetooth desconectado.";
-      statusEl.classList.remove('connected');
-    });
-
-    // Permite navegar el menú inicial con la cruceta (D-Pad) del control Bluetooth
-    let lastInputTime = 0;
-    function pollGamepadMenu() {
-      if (document.getElementById('launcher').style.display === 'none') return;
-
-      const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
-      const gp = gamepads[0];
-      const now = Date.now();
-
-      if (gp && now - lastInputTime > 220) {
-        const focusables = [
-          document.getElementById('core-select'),
-          document.getElementById('rom-url'),
-          document.getElementById('start-btn')
-        ];
-        const currentIndex = focusables.indexOf(document.activeElement);
-
-        // Arriba / Abajo (D-Pad botones 12/13 o stick izquierdo eje 1)
-        const up = gp.buttons[12]?.pressed || gp.axes[1] < -0.5;
-        const down = gp.buttons[13]?.pressed || gp.axes[1] > 0.5;
-        const confirm = gp.buttons[0]?.pressed; // Botón A / Cruz
-
-        if (down) {
-          const next = (currentIndex + 1) % focusables.length;
-          focusables[next].focus();
-          lastInputTime = now;
-        } else if (up) {
-          const prev = (currentIndex - 1 + focusables.length) % focusables.length;
-          focusables[prev].focus();
-          lastInputTime = now;
-        } else if (confirm && document.activeElement === document.getElementById('start-btn')) {
-          iniciarEmulador();
-          lastInputTime = now;
-        }
-      }
-      requestAnimationFrame(pollGamepadMenu);
+    function mostrarError(mensaje) {
+      errorBox.textContent = mensaje;
+      errorBox.style.display = 'block';
     }
-    requestAnimationFrame(pollGamepadMenu);
 
-    // Inicialización dinámica de EmulatorJS
-    function iniciarEmulador() {
+    async function verificarYCargar() {
+      errorBox.style.display = 'none';
       const core = document.getElementById('core-select').value;
       const romUrl = document.getElementById('rom-url').value.trim();
 
       if (!romUrl) {
-        alert("Por favor, ingresa una URL válida de la ROM.");
-        document.getElementById('rom-url').focus();
+        mostrarError("Ingresa una URL válida antes de continuar.");
         return;
       }
 
-      // Ocultar menú y mostrar emulador
+      const btn = document.getElementById('start-btn');
+      btn.textContent = "Verificando conexión con la ROM...";
+      btn.disabled = true;
+
+      try {
+        const respuesta = await fetch(romUrl, { method: 'HEAD' });
+        if (!respuesta.ok) {
+          throw new Error(`El servidor respondió con código ${respuesta.status}`);
+        }
+        arrancarEmulatorJS(core, romUrl);
+      } catch (err) {
+        btn.textContent = "Cargar desde URL";
+        btn.disabled = false;
+        mostrarError("Error de red o bloqueo CORS: El servidor de la ROM bloquea la descarga directa o no tienes conexión. Usa una URL de GitHub Raw / Archive.org o selecciona el archivo desde tu USB.");
+      }
+    }
+
+    function cargarArchivoLocal(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const core = document.getElementById('core-select').value;
+      const blobUrl = URL.createObjectURL(file);
+      arrancarEmulatorJS(core, blobUrl);
+    }
+
+    function arrancarEmulatorJS(core, urlJuego) {
       document.getElementById('launcher').style.display = 'none';
       document.getElementById('player-wrapper').style.display = 'block';
 
-      // Variables globales requeridas por EmulatorJS
       window.EJS_player = "#game";
       window.EJS_core = core;
-      window.EJS_gameUrl = romUrl;
-      window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+      window.EJS_gameUrl = urlJuego;
+      window.EJS_pathtodata = "https://emulatorjs.org";
       window.EJS_language = "es-ES";
       window.EJS_startOnLoaded = true;
       window.EJS_fullscreenOnLoaded = true;
 
-      // Cargar el script principal desde el CDN oficial
       const script = document.createElement("script");
-      script.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
+      script.src = "https://emulatorjs.org";
+      script.onerror = () => {
+        alert("No se pudo descargar el motor de EmulatorJS. Revisa la conexión a internet del TV Box.");
+      };
       document.body.appendChild(script);
     }
   </script>
