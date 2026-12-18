@@ -1,1133 +1,1120 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WebBypass + EmulatorJS v3 (Mando Bluetooth TV Box)</title>
-<style>
-  :root {
-    --bg: #0b0e14;
-    --panel: #151b26;
-    --card: #1d2534;
-    --accent: #00e5ff;
-    --accent-hover: #00b8cc;
-    --temp: #ff9800;
-    --forever: #00e676;
-    --danger: #ff5252;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-  header {
-    background: var(--panel); padding: 14px 20px; border-bottom: 1px solid #263042;
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-  }
-  .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); display: flex; align-items: center; gap: 8px; }
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  button, select, input {
-    background: var(--card); color: var(--text); border: 1px solid #334155;
-    padding: 8px 12px; border-radius: 6px; font-size: 0.88rem; outline: none;
-  }
-  button { cursor: pointer; font-weight: 600; transition: 0.15s; }
-  button:hover { border-color: var(--accent); }
-  button.primary { background: var(--accent); color: #000; border: none; }
-  button.primary:hover { background: var(--accent-hover); }
-  button.danger { background: rgba(255, 82, 82, 0.15); color: var(--danger); border-color: var(--danger); }
-  button.danger:hover { background: var(--danger); color: #fff; }
-  .mode-switch {
-    display: flex; background: #0f131a; border-radius: 6px; padding: 3px; border: 1px solid #334155;
-  }
-  .mode-btn { border: none; background: transparent; padding: 6px 12px; border-radius: 4px; font-size: 0.85rem; }
-  .mode-btn.active.temp { background: var(--temp); color: #000; }
-  .mode-btn.active.forever { background: var(--forever); color: #000; }
-  .status-bar {
-    background: #10151f; padding: 8px 20px; font-size: 0.82rem; color: var(--muted);
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-bottom: 1px solid #1e293b;
-  }
-  .gamepad-guide {
-    background: #0d131d; padding: 6px 20px; font-size: 0.78rem; color: #94a3b8;
-    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; border-bottom: 1px solid #1e293b;
-  }
-  .gamepad-guide span strong { color: var(--accent); }
-  .gp-indicator {
-    padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.75rem;
-    background: #1e293b; color: #94a3b8;
-  }
-  .gp-indicator.connected { background: rgba(0, 230, 118, 0.2); color: var(--forever); border: 1px solid var(--forever); }
-  main { flex: 1; padding: 20px; max-width: 1360px; width: 100%; margin: 0 auto; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-  .toolbar input { flex: 1; min-width: 220px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; }
-  .card {
-    background: var(--card); border: 2px solid #2a3548; border-radius: 10px; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: space-between;
-    transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
-  }
-  .card:hover, .card.gp-focus {
-    border-color: var(--accent);
-    transform: translateY(-3px) scale(1.015);
-    box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.35);
-  }
-  .gp-focus-ui {
-    outline: 3px solid var(--accent) !important;
-    outline-offset: 2px;
-  }
-  .cover-wrap {
-    position: relative; width: 100%; height: 175px; background: #0d121c;
-    display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #2a3548;
-  }
-  .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .cover-fallback {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #475569; font-weight: 800; font-size: 1.05rem; letter-spacing: 1px; text-transform: uppercase;
-    padding: 12px; text-align: center;
-  }
-  .cover-badges {
-    position: absolute; top: 8px; left: 8px; right: 8px;
-    display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none;
-  }
-  .badge {
-    font-size: 0.7rem; font-weight: 700; padding: 3px 7px; border-radius: 4px;
-    text-transform: uppercase; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(4px); border: 1px solid #334155;
-  }
-  .badge.cached { background: rgba(0, 230, 118, 0.9); color: #000; border-color: var(--forever); }
-  .card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .title { font-weight: 700; font-size: 0.98rem; line-height: 1.3; }
-  .meta { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card-actions { display: flex; gap: 6px; padding: 0 14px 14px; }
-  .card-actions button { flex: 1; padding: 8px; }
-  .card-actions button.icon-btn { flex: 0 0 auto; padding: 8px 10px; }
-  .modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none;
-    align-items: center; justify-content: center; z-index: 100; padding: 16px;
-  }
-  .modal.open { display: flex; }
-  .modal-box {
-    background: var(--panel); border: 1px solid #334155; border-radius: 12px;
-    width: 100%; max-width: 600px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
-    max-height: 90vh; overflow-y: auto;
-  }
-  .modal-box textarea {
-    width: 100%; height: 140px; background: #0b0e14; color: #e2e8f0; border: 1px solid #334155;
-    border-radius: 6px; padding: 10px; font-family: monospace; font-size: 0.84rem;
-  }
-  .player-overlay {
-    position: fixed; inset: 0; background: #000; z-index: 200; display: none; flex-direction: column;
-  }
-  .player-overlay.open { display: flex; }
-  .player-bar {
-    background: #111622; padding: 8px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid #263042; gap: 8px;
-  }
-  .player-screen {
-    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    position: relative; width: 100%; height: 100%; overflow: hidden;
-  }
-  #gameContainer { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
-  #game { width: 100%; height: 100%; max-width: 100%; max-height: 100%; }
-  .progress-wrap { width: 100%; max-width: 420px; background: #1e293b; height: 12px; border-radius: 6px; overflow: hidden; margin: 12px 0; }
-  .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s; }
-  .status-box { text-align: center; padding: 20px; max-width: 520px; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  label.field-label { font-size: 0.8rem; color: var(--muted); margin-bottom: -6px; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, orientation=landscape">
+    <title>RETROSTATION-SYS MULTI EMULATOR</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+        }
+        .brand-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #f43f5e;
+            border-radius: 2px;
+        }
 
-  /* HUD de salida rapida Start + Select */
-  .quick-exit-hud {
-    position: fixed; top: 56px; left: 50%; transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.95); border: 2px solid var(--danger);
-    border-radius: 12px; padding: 12px 20px; z-index: 9999;
-    display: none; flex-direction: column; align-items: center; gap: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8); min-width: 280px;
-  }
-  .quick-exit-hud.visible { display: flex; }
-  .quick-exit-bar-bg { width: 100%; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; }
-  .quick-exit-bar-fill { width: 0%; height: 100%; background: var(--danger); }
-</style>
+        .platform-section {
+            margin-bottom: 1.5rem;
+        }
+        .platform-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #f43f5e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            padding-left: 0.25rem;
+        }
+        .carousel-container {
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.5rem 0.25rem;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+        .game-card {
+            flex: 0 0 160px;
+            max-width: 160px;
+        }
+
+        @media screen and (orientation: portrait) {
+            .portrait-warning {
+                display: flex !important;
+            }
+        }
+
+        #emulator-section {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            z-index: 99999 !important;
+        }
+        #emulator-container, #ejs-player {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
+        }
+
+        .fullscreen-btn {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            z-index: 999999;
+            background: #facc15;
+            color: #0f172a;
+            border: 2px solid #eab308;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .fullscreen-btn:hover {
+            background: #fde047;
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(250, 204, 21, 0.7);
+        }
+        .fullscreen-btn:active {
+            transform: scale(0.95);
+        }
+
+        .exit-emulator-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 100001;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(244, 63, 94, 0.5);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .exit-emulator-btn:hover {
+            background: rgba(244, 63, 94, 0.9);
+            border-color: #f43f5e;
+            transform: translateY(-1px);
+        }
+
+        .multiplayer-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 100001;
+            background: rgba(16, 185, 129, 0.9);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .multiplayer-btn:hover {
+            background: rgba(16, 185, 129, 1);
+            transform: translateY(-1px);
+        }
+        .multiplayer-btn.active {
+            background: rgba(245, 158, 11, 0.9);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        .ad-block {
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            transition: all 0.2s ease;
+        }
+        .ad-block:hover {
+            border-color: rgba(244, 63, 94, 0.6);
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.15);
+        }
+        .ad-label {
+            font-size: 8px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        .game-image-container {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 0.5rem;
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        .game-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .game-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #f1f5f9;
+            text-align: center;
+            line-height: 1;
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 99990;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+        }
+        .search-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .search-modal {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            border-radius: 1rem;
+            width: 100%;
+            max-width: 520px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(244, 63, 94, 0.15);
+            transform: translateY(10px);
+            transition: transform 0.25s ease;
+        }
+        .search-modal-overlay.active .search-modal {
+            transform: translateY(0);
+        }
+        .search-modal-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .search-modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f43f5e;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: text;
+            flex: 1;
+        }
+        .search-modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(244, 63, 94, 0.15);
+            color: #f43f5e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            flex-shrink: 0;
+        }
+        .search-modal-close:hover {
+            background: rgba(244, 63, 94, 0.3);
+            transform: rotate(90deg);
+        }
+        .search-input-wrapper {
+            padding: 0.75rem 1.25rem;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+        }
+        .search-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .search-input:focus {
+            border-color: #f43f5e;
+            box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.15);
+        }
+        .search-results {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.75rem 1.25rem;
+        }
+        .search-result-item {
+            padding: 0.65rem 0.85rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.4rem;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .search-result-item:hover {
+            background: rgba(244, 63, 94, 0.1);
+            border-color: rgba(244, 63, 94, 0.3);
+            transform: translateX(3px);
+        }
+        .search-result-title {
+            font-weight: 600;
+            color: #f1f5f9;
+            font-size: 0.9rem;
+        }
+        .search-result-platform {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 0.2rem;
+        }
+        .search-no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .room-modal-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+        }
+        .room-input {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .room-input:focus {
+            border-color: #10b981;
+        }
+        .room-btn {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        .room-primary {
+            background: #10b981;
+            color: white;
+        }
+        .room-primary:hover {
+            background: #059669;
+        }
+        .room-secondary {
+            background: #475569;
+            color: white;
+        }
+        .room-secondary:hover {
+            background: #334155;
+        }
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 1px;
+            margin-top: 0.5rem;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #64748b;
+        }
+        .status-dot.connected { background: #10b981; }
+        .status-dot.connecting { background: #f59e0b; animation: pulse 1s infinite; }
+        .status-dot.disconnected { background: #ef4444; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-950 text-slate-100 h-screen w-screen flex flex-col md:flex-row antialiased select-none overflow-hidden">
 
-<header>
-  <div class="brand">&#9889; WebBypass + EmulatorJS</div>
-  <div class="controls">
-    <div class="mode-switch" title="Modo TEMP borra la ROM al salir. Modo FOREVER la conserva en cache local.">
-      <button id="btnModeTemp" class="mode-btn active temp" onclick="setMode('TEMP')">Modo TEMP</button>
-      <button id="btnModeForever" class="mode-btn" onclick="setMode('FOREVER')">Modo FOREVER</button>
+    <button id="fullscreen-toggle" class="fullscreen-btn" title="Activar Pantalla Completa">
+        <i data-lucide="maximize-2" class="w-3 h-3"></i>
+    </button>
+
+    <div id="multiplayer-modal" class="search-modal-overlay">
+        <div class="search-modal" onclick="event.stopPropagation()">
+            <div class="search-modal-header">
+                <h2 class="search-modal-title">🎮 MULTIJUGADOR</h2>
+                <button class="search-modal-close" onclick="closeMultiplayerModal()">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="room-modal-content">
+                <div id="multiplayer-status" class="status-indicator">
+                    <span id="mp-dot" class="status-dot"></span>
+                    <span id="mp-text">Desconectado</span>
+                </div>
+                
+                <div>
+                    <label class="text-xs text-slate-400 mb-1 block">Tu código de sala</label>
+                    <input type="text" id="room-id" class="room-input" readonly placeholder="Generando código...">
+                    <button id="copy-room" class="room-btn room-secondary w-full mt-2 text-sm">📋 Copiar código</button>
+                </div>
+                
+                <div class="text-center text-slate-500 text-sm">— o —</div>
+                
+                <div>
+                    <label class="text-xs text-slate-400 mb-1 block">Unirse con código</label>
+                    <input type="text" id="join-room-id" class="room-input" placeholder="Pega el código aquí">
+                </div>
+                
+                <div class="flex gap-2 mt-1">
+                    <button id="create-room" class="room-btn room-primary flex-1">🏠 Crear Sala</button>
+                    <button id="join-room" class="room-btn room-secondary flex-1">🔗 Unirse</button>
+                </div>
+                
+                <p class="text-[10px] text-slate-400 mt-2">
+                    ⚡ Usa WebRTC: conexión directa entre pares. Si no conecta, revisa tu red o usa el mismo Wi-Fi.
+                </p>
+            </div>
+        </div>
     </div>
-    <button onclick="openAddSingleModal()">+ Agregar ROM</button>
-    <button onclick="openImportModal()">XML / JSON / URL</button>
-    <button onclick="openBiosModal()">BIOS</button>
-    <button class="danger" onclick="purgeTempStorage()">Limpiar TEMP</button>
-  </div>
-</header>
 
-<div class="gamepad-guide">
-  <span id="gpStatusBadge" class="gp-indicator">Mando Bluetooth: Desconectado (Pulsa un boton)</span>
-  <span><strong>Cruceta/Stick:</strong> Mover</span>
-  <span><strong>A / X:</strong> Jugar</span>
-  <span><strong>B / O:</strong> Cerrar ventana</span>
-  <span><strong>L1 / R1:</strong> Cambiar Consola</span>
-  <span><strong>L2 / R2:</strong> Modo TEMP / FOREVER</span>
-  <span><strong>Select + Start (1.2s):</strong> Salida Rapida del Juego</span>
-</div>
-
-<div class="status-bar">
-  <span id="statusMode">Modo: <strong style="color:var(--temp)">TEMP</strong> (Borra ROM al salir)</span>
-  <span id="statusXml">Fuente XML: Sin archivo externo</span>
-  <span id="statusStorage">Cache local: 0 ROMs (0 MB)</span>
-</div>
-
-<main>
-  <div class="toolbar">
-    <input type="text" id="searchInput" placeholder="Buscar juego por nombre..." oninput="renderGames()">
-    <select id="systemFilter" onchange="renderGames()">
-      <option value="ALL">Todas las consolas</option>
-      <option value="atari2600">Atari 2600</option>
-      <option value="atari5200">Atari 5200</option>
-      <option value="atari7800">Atari 7800</option>
-      <option value="nes">Nintendo (NES)</option>
-      <option value="snes">Super Nintendo (SNES)</option>
-      <option value="n64">Nintendo 64 (N64)</option>
-      <option value="mame2003">MAME</option>
-      <option value="fbalpha2012_cps1">Capcom CPS1</option>
-      <option value="fbalpha2012_cps2">Capcom CPS2</option>
-      <option value="psx">PlayStation 1 (PS1)</option>
-    </select>
-    <select id="cacheFilter" onchange="renderGames()">
-      <option value="ALL">Todos los estados</option>
-      <option value="CACHED">Descargados (FOREVER)</option>
-      <option value="CLOUD">Solo en la nube</option>
-    </select>
-  </div>
-
-  <div id="gamesGrid" class="grid"></div>
-</main>
-
-<!-- HUD de Salida Rapida Start + Select -->
-<div id="quickExitHud" class="quick-exit-hud">
-  <strong style="color:#fff; font-size:0.9rem;">Saliendo del juego (Select + Start)...</strong>
-  <div class="quick-exit-bar-bg"><div id="quickExitFill" class="quick-exit-bar-fill"></div></div>
-  <span id="quickExitSub" style="font-size:0.75rem; color:var(--muted);">Manten presionado para cerrar y limpiar ROM temporal</span>
-</div>
-
-<!-- Modal Agregar Juego Individual -->
-<div id="addSingleModal" class="modal">
-  <div class="modal-box">
-    <h3>Agregar Juego por URL Directa</h3>
-    <label class="field-label">Nombre del juego</label>
-    <input type="text" id="singleName" placeholder="Ej. Super Mario World">
-    <div class="row-2">
-      <div>
-        <label class="field-label" style="display:block; margin-bottom:4px;">Consola</label>
-        <select id="singleSystem" style="width:100%;">
-          <option value="atari2600">Atari 2600</option>
-          <option value="atari5200">Atari 5200</option>
-          <option value="atari7800">Atari 7800</option>
-          <option value="nes" selected>Nintendo (NES)</option>
-          <option value="snes">Super Nintendo (SNES)</option>
-          <option value="n64">Nintendo 64 (N64)</option>
-          <option value="mame2003">MAME (Arcade)</option>
-          <option value="fbalpha2012_cps1">CPS1 (Capcom Play System 1)</option>
-          <option value="fbalpha2012_cps2">CPS2 (Capcom Play System 2)</option>
-          <option value="psx">PlayStation 1 (PS1)</option>
-        </select>
-      </div>
-      <div>
-        <label class="field-label" style="display:block; margin-bottom:4px;">Extension (opcional)</label>
-        <input type="text" id="singleExt" style="width:100%;" placeholder=".nes, .sfc, .z64, .zip, .chd">
-      </div>
+    <div id="search-modal-overlay" class="search-modal-overlay">
+        <div class="search-modal" onclick="event.stopPropagation()">
+            <div class="search-modal-header">
+                <h2 id="search-modal-title" class="search-modal-title" onclick="focusSearchInput()">BUSCAR JUEGO</h2>
+                <button id="search-modal-close" class="search-modal-close" onclick="closeSearchModal()">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="search-input-wrapper">
+                <input type="text" id="search-input" class="search-input" placeholder="Buscar" autocomplete="off">
+            </div>
+            <div id="search-results" class="search-results custom-scroll">
+                <p class="text-slate-400 text-sm text-center py-4">Buscar</p>
+            </div>
+        </div>
     </div>
-    <label class="field-label">URL directa de la ROM</label>
-    <input type="url" id="singleUrl" placeholder="https://archive.org/download/...">
-    <label class="field-label">URL de la Caratula / Miniatura (opcional)</label>
-    <input type="url" id="singleImage" placeholder="https://archive.org/download/.../caratula.jpg">
-    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
-      <button onclick="closeModal('addSingleModal')">Cancelar</button>
-      <button class="primary" onclick="saveSingleGame()">Guardar Juego</button>
-    </div>
-  </div>
-</div>
 
-<!-- Modal Importar Lista y Auto-XML -->
-<div id="importModal" class="modal">
-  <div class="modal-box">
-    <h3>Cargar Catalogo (gamelist.xml / JSON / URL Externa)</h3>
-    <p style="font-size:0.83rem; color:var(--muted);">
-      En GitHub Pages, busca automaticamente <code>./gamelist.xml</code> al abrirse, o usa <code>?xml=URL</code>. Tambien puedes guardar una URL fija aqui:
-    </p>
-    <div style="display:flex; gap:8px;">
-      <input type="url" id="remoteXmlUrl" style="flex:1;" placeholder="URL de gamelist.xml (ej. ./gamelist.xml o https://...)">
-      <button class="primary" onclick="fetchAndSaveRemoteXml()">Cargar URL</button>
+    <div class="portrait-warning fixed inset-0 bg-slate-950 z-[100] hidden flex-col bg-cover bg-center bg-no-repeat">
+        <div class="w-full p-3 flex-shrink-0">
+            <div class="ad-block p-3 flex flex-col items-center justify-center min-h-[80px]">
+       
+       <!--PUBLICIDAD -->       <script>atOptions={'key':'fe97f35db479c23178357ff71b2b8972','format':'iframe','height':250,'width':300,'params':{}};</script>
+                <script src="https://www.highperformanceformat.com/fe97f35db479c23178357ff71b2b8972/invoke.js"></script>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 bg-rose-600 rounded-full flex items-center justify-center animate-bounce mb-4 shadow-lg shadow-rose-600/50">
+                <i data-lucide="rotate-cw" class="w-8 h-8 text-white"></i>
+            </div>
+            <h2 class="brand-font text-xl font-bold text-white tracking-wider drop-shadow-md">GIRA TU DISPOSITIVO</h2>
+            <p class="text-slate-300 text-xs mt-2 max-w-xs drop-shadow">Para disfrutar de la experiencia RETROSTATION-SYS completa, por favor rota tu pantalla a modo horizontal.</p>
+        </div>
+        <div class="w-full p-3 flex-shrink-0">
+            <div class="ad-block p-3 flex flex-col items-center justify-center min-h-[80px]">
+            
+            <!--PUBLICIDAD-->    <script>atOptions={'key':'fe97f35db479c23178357ff71b2b8972','format':'iframe','height':250,'width':300,'params':{}};</script>
+                <script src="https://www.highperformanceformat.com/fe97f35db479c23178357ff71b2b8972/invoke.js"></script>
+            </div>
+        </div>
     </div>
-    <label class="field-label">URL Base para rutas relativas de ROMs/Imagenes (opcional)</label>
-    <input type="url" id="baseMediaUrl" placeholder="Ej. https://archive.org/download/mi-coleccion/">
-    <hr style="border-color:#263042; margin:4px 0;">
-    <input type="file" id="fileImport" accept=".xml,.json,.txt" onchange="handleFileUpload(event)">
-    <textarea id="importText" placeholder='<gameList>&#10;  <game>&#10;    <name>Super Mario World</name>&#10;    <path>https://archive.org/download/.../smw.sfc</path>&#10;    <image>https://archive.org/download/.../smw.png</image>&#10;    <system>snes</system>&#10;  </game>&#10;</gameList>'></textarea>
-    <div style="display:flex; gap:10px; justify-content:flex-end;">
-      <button class="danger" onclick="resetCatalogToDefault()">Restaurar Ejemplos</button>
-      <button onclick="closeModal('importModal')">Cerrar</button>
-      <button class="primary" onclick="processManualImport()">Importar Texto</button>
-    </div>
-  </div>
-</div>
 
-<!-- Modal BIOS -->
-<div id="biosModal" class="modal">
-  <div class="modal-box">
-    <h3>Configurar BIOS (Opcional para PS1 / Arcade)</h3>
-    <p style="font-size:0.85rem; color:var(--muted);">
-      Asigna tu archivo BIOS (ej. <code>scph5501.bin</code> para PS1 o <code>neogeo.zip</code>). Se guardara localmente en IndexedDB.
-    </p>
-    <select id="biosSystem">
-      <option value="psx">PlayStation 1 (psx)</option>
-      <option value="mame2003">MAME / Arcade</option>
-      <option value="atari5200">Atari 5200</option>
-      <option value="atari7800">Atari 7800</option>
-    </select>
-    <input type="file" id="biosFileInput" onchange="uploadBiosFile(event)">
-    <div id="biosStatus" style="font-size:0.82rem; color:var(--accent);"></div>
-    <div style="display:flex; gap:10px; justify-content:flex-end;">
-      <button onclick="closeModal('biosModal')">Cerrar</button>
-    </div>
-  </div>
-</div>
+    <aside class="w-full md:w-64 bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 h-auto md:h-full z-10 p-3 gap-3">
+        <div class="p-3 flex items-center gap-3 border-b border-slate-800 bg-slate-950/40 rounded-xl">
+            <div class="w-8 h-8 bg-rose-600 rounded-lg flex items-center justify-center shadow-lg shadow-rose-900/40">
+                <i data-lucide="gamepad-2" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+                <h1 class="brand-font text-sm font-black tracking-wider text-rose-500">
+                    RETRO STATION-SYS
+                </h1>
+                <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">
+                    OS V4.1 • MULTIEMULATOR + MULTIJUGADOR
+                </p>
+            </div>
+        </div>
 
-<!-- Overlay Ejecucion EmulatorJS -->
-<div id="playerOverlay" class="player-overlay">
-  <div class="player-bar">
-    <div>
-      <strong id="playerTitle">Cargando...</strong>
-      <span id="playerCoreBadge" class="badge" style="margin-left:6px;">CORE</span>
-      <span id="playerBadge" class="badge" style="margin-left:6px;">TEMP</span>
-      <span style="font-size:0.78rem; color:var(--muted); margin-left:10px;">[Select + Start para salir]</span>
+        <div class="ad-block p-3 flex flex-col items-center justify-center min-h-[120px]">
+            <script>atOptions={'key':'67aef7a1c6c8b094defe94a70af354bc','format':'iframe','height':300,'width':160,'params':{}};</script>
+            <script src="https://www.highrevenueformat.com/67aef7a1c6c8b094defe94a70af354bc/invoke.js"></script>
+        </div>
+
+        <div class="ad-block p-3 text-center mt-auto">
+            <p class="text-[9px] text-slate-400 font-medium">
+                Apoya el proyecto manteniendo la publicidad activa<br>
+                ¡Así seguimos agregando más juegos gratis!
+            </p>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-[calc(100vh-4rem)] md:h-full overflow-hidden relative">
+        <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 p-2 flex flex-wrap items-center gap-2 justify-between z-10 shrink-0">
+            <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll max-w-full py-0.5">
+                <select id="console-filter" class="bg-slate-950 border border-slate-800 text-slate-400 text-[10px] rounded px-2 py-1 focus:outline-none focus:border-rose-500">
+                    <option value="all">TODAS LAS PLATAFORMAS</option>
+                    <option value="atari2600">ATARI 2600</option>
+                    <option value="nes">NINTENDO NES / FAMICOM</option>
+                    <option value="snes">SUPER NINTENDO / SUPER FAMICOM</option>
+                    <option value="n64">NINTENDO 64</option>
+                    <option value="gb">GAME BOY</option>
+                    <option value="gbc">GAME BOY COLOR</option>
+                    <option value="gba">GAME BOY ADVANCE</option>
+                    <option value="gamegear">SEGA GAME GEAR</option>
+                    <option value="sms">SEGA MASTER SYSTEM</option>
+                    <option value="megadrive">SEGA GENESIS / MEGA DRIVE</option>
+                    <option value="sega32x">SEGA 32X</option>
+                    <option value="psx">PLAYSTATION 1</option>
+                    <option value="psp">PLAYSTATION PORTABLE</option>
+                    <option value="cps1">CAPCOM CPS-1</option>
+                    <option value="cps2">CAPCOM CPS-2</option>
+                    <option value="cps3">CAPCOM CPS-3</option>
+                    <option value="mame">MAME (ARCADE)</option>
+                    <option value="neogeo">NEO GEO ARCADE</option>
+                    <option value="fba">FINAL BURN ARCADE</option>
+                    <option value="vb">NINTENDO VIRTUAL BOY</option>
+                    <option value="ws">BANDAI WONDERSWAN</option>
+                    <option value="wsc">BANDAI WONDERSWAN COLOR</option>
+                    <option value="pcengine">PC ENGINE / TURBOGRAFX 16</option>
+                    <option value="pcenginecd">PC ENGINE CD</option>
+                    <option value="gx4000">AMSTRAD GX4000</option>
+                    <option value="cpc">AMSTRAD CPC</option>
+                    <option value="msx">MSX / MSX2</option>
+                    <option value="zx">SINCLAIR ZX SPECTRUM</option>
+                    <option value="c64">COMMODORE 64</option>
+                    <option value="amiga">COMMODORE AMIGA</option>
+                    <option value="dos">MS-DOS</option>
+                </select>
+                <button id="open-search-btn" class="bg-slate-950 border border-slate-800 text-slate-300 hover:text-white hover:border-rose-500 text-[10px] rounded px-2 py-1 flex items-center gap-1 font-medium transition-colors">
+                    <i data-lucide="search" class="w-3 h-3"></i> BUSCAR
+                </button>
+                <button id="open-multiplayer-btn" class="bg-emerald-900/50 border border-emerald-700/50 text-emerald-300 hover:text-white hover:border-emerald-500 text-[10px] rounded px-2 py-1 flex items-center gap-1 font-medium transition-colors">
+                    <i data-lucide="users" class="w-3 h-3"></i> 
+                </button>
+            </div>
+        </header>
+
+        <div class="flex-1 relative overflow-hidden bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black">
+            <div id="games-container" class="absolute inset-0 p-4 overflow-y-auto custom-scroll pb-12">
+                <div class="flex items-center justify-between mb-3">
+                    <span id="global-counter" class="text-[10px] text-slate-400 font-semibold tracking-wider"></span>
+                </div>
+                <div id="no-results" class="hidden text-center py-12">
+                    <i data-lucide="search-slash" class="w-10 h-10 text-slate-600 mx-auto mb-2"></i>
+                    <h3 class="text-sm font-bold text-slate-400">No hay roms coincidentes</h3>
+                </div>
+                <div id="games-content"></div>
+            </div>
+
+            <section id="emulator-section" class="hidden bg-black flex flex-col justify-between">
+    <div class="absolute top-3 left-3 flex gap-2 z-[100001]">
+        <button id="exit-emulator" class="exit-emulator-btn" style="position:static;">SALIR</button>
+        <button id="mp-toggle" class="multiplayer-btn" onclick="toggleMultiplayerInGame()" style="position:static;">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> <span id="mp-toggle-text"></span>
+        </button>
     </div>
-    <div style="display:flex; gap:8px;">
-      <button id="btnExportRom" style="display:none;" onclick="exportCurrentBlob()">Descargar ROM</button>
-      <button class="danger" onclick="closeGame()">Cerrar Juego (Limpiar si es TEMP)</button>
+    <div class="flex-1 bg-black flex items-center justify-center relative overflow-hidden">
+        <div id="emulator-container" class="w-full h-full bg-black mx-auto"></div>
     </div>
-  </div>
-  <div class="player-screen" id="playerScreen"></div>
-</div>
+</section>
+
+        </div>
+
+        <footer class="bg-slate-950 border-t border-slate-900 h-8 px-4 flex items-center justify-between text-[10px] text-slate-500 shrink-0 select-none">
+            <div class="hidden sm:block font-medium tracking-wider"><center>© 2026 RETRO STATION-SYS • MULTIJUGADOR WebRTC Activado</center></div>
+        </footer>
+    </main>
 
 <script>
-const DB_NAME = 'WebBypassEJS_DB_v3';
-const DB_VERSION = 1;
-const EJS_CDN_BASE = 'https://cdn.emulatorjs.org/stable/data/';
+//MULTIJUGADOR WEBRTC 
+const Multiplayer = {
+    socket: null,
+    roomId: null,
+    peerConnection: null,
+    dataChannel: null,
+    isHost: false,
+    isConnected: false,
+    peerConfig: {
+        iceServers: [
+            { urls: 'stun:stun.l.google.com:19302' },
+            { urls: 'stun:stun1.l.google.com:19302' },
+            { urls: 'turn:relay.metered.ca:80', username: 'open', credential: 'open' }
+        ]
+    },
+    
+    init() {
+        // Servidor de señalización — puedes alojar el tuyo o usar uno público
+        this.socket = io('wss://retro-signal.up.railway.app', { 
+            transports: ['websocket'],
+            reconnection: true,
+            reconnectionAttempts: 5
+        });
+        this.bindEvents();
+    },
 
-let db = null;
-let currentMode = 'TEMP';
-let activeGame = null;
-let activeBlobUrl = null;
-let activeBiosUrl = null;
+    bindEvents() {
+        this.socket.on('connect', () => this.updateStatus('connecting', 'Conectado al servidor'));
+        this.socket.on('disconnect', () => {
+            this.isConnected = false;
+            this.updateStatus('disconnected', 'Desconectado');
+        });
+        this.socket.on('offer', async (data) => {
+            if (!this.isHost) await this.handleOffer(data.offer, data.from);
+        });
+        this.socket.on('answer', async (data) => {
+            await this.handleAnswer(data.answer);
+        });
+        this.socket.on('ice-candidate', async (data) => {
+            if (this.peerConnection) {
+                await this.peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate));
+            }
+        });
+        this.socket.on('room-created', (id) => {
+            this.roomId = id;
+            this.isHost = true;
+            document.getElementById('room-id').value = id;
+            this.updateStatus('connected', `Sala creada: ${id}`);
+        });
+        this.socket.on('room-joined', async (id) => {
+            this.roomId = id;
+            this.isHost = false;
+            this.updateStatus('connecting', 'Solicitando conexión...');
+            await this.createOffer();
+        });
+        this.socket.on('error', (msg) => {
+            alert('Error: ' + msg);
+            this.updateStatus('disconnected', msg);
+        });
+    },
 
-// Estado de navegacion con mando Bluetooth
-let filteredGamesList = [];
-let selectedCardIndex = 0;
-let lastNavTime = 0;
-let prevButtons = {};
-let exitComboStart = 0;
-const EXIT_HOLD_MS = 1200;
+    generateRoomId() {
+        return Math.random().toString(36).substring(2, 8).toUpperCase();
+    },
 
-const SYSTEM_CORES = {
-  'atari2600': { label: 'Atari 2600', core: 'atari2600', ext: 'a26' },
-  'atari5200': { label: 'Atari 5200', core: 'atari5200', ext: 'a52' },
-  'atari7800': { label: 'Atari 7800', core: 'atari7800', ext: 'a78' },
-  'atari':     { label: 'Atari 2600', core: 'atari2600', ext: 'a26' },
-  'nes':       { label: 'Nintendo (NES)', core: 'nes', ext: 'nes' },
-  'snes':      { label: 'Super Nintendo (SNES)', core: 'snes', ext: 'sfc' },
-  'n64':       { label: 'Nintendo 64 (N64)', core: 'n64', ext: 'z64' },
-  'mame':      { label: 'MAME', core: 'mame2003', ext: 'zip' },
-  'mame2003':  { label: 'MAME', core: 'mame2003', ext: 'zip' },
-  'cps1':      { label: 'Capcom CPS1', core: 'fbalpha2012_cps1', ext: 'zip' },
-  'fbalpha2012_cps1': { label: 'Capcom CPS1', core: 'fbalpha2012_cps1', ext: 'zip' },
-  'cps2':      { label: 'Capcom CPS2', core: 'fbalpha2012_cps2', ext: 'zip' },
-  'fbalpha2012_cps2': { label: 'Capcom CPS2', core: 'fbalpha2012_cps2', ext: 'zip' },
-  'ps1':       { label: 'PlayStation 1 (PS1)', core: 'psx', ext: 'chd' },
-  'psx':       { label: 'PlayStation 1 (PS1)', core: 'psx', ext: 'chd' }
+    createRoom() {
+        const id = this.generateRoomId();
+        this.socket.emit('create-room', id);
+    },
+
+    joinRoom(id) {
+        if (!id.trim()) return alert('Escribe un código de sala');
+        this.socket.emit('join-room', id.trim());
+    },
+
+    async setupPeerConnection() {
+        this.peerConnection = new RTCPeerConnection(this.peerConfig);
+        
+        this.dataChannel = this.isHost 
+            ? this.peerConnection.createDataChannel('gamepad') 
+            : null;
+        
+        this.peerConnection.ondatachannel = (e) => {
+            this.dataChannel = e.channel;
+            this.setupDataChannel();
+        };
+
+        this.peerConnection.onicecandidate = (e) => {
+            if (e.candidate && this.roomId) {
+                this.socket.emit('ice-candidate', {
+                    roomId: this.roomId,
+                    candidate: e.candidate
+                });
+            }
+        };
+
+        this.peerConnection.onconnectionstatechange = () => {
+            const state = this.peerConnection.connectionState;
+            if (state === 'connected') {
+                this.isConnected = true;
+                this.updateStatus('connected', '✅ Jugador conectado');
+                document.getElementById('mp-toggle').classList.add('active');
+            } else if (state === 'disconnected' || state === 'failed') {
+                this.isConnected = false;
+                this.updateStatus('disconnected', 'Conexión perdida');
+                document.getElementById('mp-toggle').classList.remove('active');
+            }
+        };
+    },
+
+    setupDataChannel() {
+        this.dataChannel.onopen = () => {
+            console.log('Canal de datos abierto');
+        };
+        this.dataChannel.onmessage = (e) => {
+            // Reenvía entrada del jugador remoto al emulador
+            if (window.EJS_emulator && this.isHost) {
+                try {
+                    const input = JSON.parse(e.data);
+                    // Mapea al jugador 2
+                    this.injectRemoteInput(input);
+                } catch(err) {}
+            }
+        };
+    },
+
+    async createOffer() {
+        await this.setupPeerConnection();
+        const offer = await this.peerConnection.createOffer();
+        await this.peerConnection.setLocalDescription(offer);
+        this.socket.emit('offer', { roomId: this.roomId, offer });
+    },
+
+    async handleOffer(offer, from) {
+        await this.setupPeerConnection();
+        await this.peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+        const answer = await this.peerConnection.createAnswer();
+        await this.peerConnection.setLocalDescription(answer);
+        this.socket.emit('answer', { roomId: this.roomId, answer });
+    },
+
+    async handleAnswer(answer) {
+        await this.peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+    },
+
+    injectRemoteInput(input) {
+        // Inyecta controles del jugador remoto
+        const mapping = {
+            'up': 'ArrowUp', 'down': 'ArrowDown', 'left': 'ArrowLeft', 'right': 'ArrowRight',
+            'a': 'KeyZ', 'b': 'KeyX', 'start': 'Enter', 'select': 'ShiftRight'
+        };
+        if (mapping[input.key]) {
+            const evt = new KeyboardEvent(input.pressed ? 'keydown' : 'keyup', {
+                code: mapping[input.key],
+                key: mapping[input.key],
+                bubbles: true
+            });
+            window.dispatchEvent(evt);
+        }
+    },
+
+    broadcastInput(key, pressed) {
+        if (this.dataChannel && this.dataChannel.readyState === 'open' && this.isHost) {
+            this.dataChannel.send(JSON.stringify({ key, pressed }));
+        }
+    },
+
+    updateStatus(state, text) {
+        const dot = document.getElementById('mp-dot');
+        const txt = document.getElementById('mp-text');
+        dot.className = `status-dot ${state}`;
+        txt.textContent = text;
+    },
+
+    close() {
+        if (this.dataChannel) this.dataChannel.close();
+        if (this.peerConnection) this.peerConnection.close();
+        this.roomId = null;
+        this.isConnected = false;
+        this.isHost = false;
+        this.updateStatus('disconnected', 'Desconectado');
+        document.getElementById('mp-toggle').classList.remove('active');
+    }
 };
 
-const DEFAULT_CATALOG = [
-  { id: 'sample-nes', name: 'Ejemplo Nintendo (NES)', system: 'nes', url: 'https://archive.org/download/ejemplo/juego.nes', image: '' },
-  { id: 'sample-snes', name: 'Ejemplo Super Nintendo (SNES)', system: 'snes', url: 'https://archive.org/download/ejemplo/juego.sfc', image: '' },
-  { id: 'sample-n64', name: 'Ejemplo Nintendo 64 (N64)', system: 'n64', url: 'https://archive.org/download/ejemplo/juego.z64', image: '' },
-  { id: 'sample-cps1', name: 'Ejemplo Capcom CPS1', system: 'fbalpha2012_cps1', url: 'https://archive.org/download/ejemplo/cps1.zip', image: '' },
-  { id: 'sample-cps2', name: 'Ejemplo Capcom CPS2', system: 'fbalpha2012_cps2', url: 'https://archive.org/download/ejemplo/cps2.zip', image: '' },
-  { id: 'sample-mame', name: 'Ejemplo MAME Arcade', system: 'mame2003', url: 'https://archive.org/download/ejemplo/mame.zip', image: '' },
-  { id: 'sample-psx', name: 'Ejemplo PlayStation 1 (PS1)', system: 'psx', url: 'https://archive.org/download/ejemplo/ps1.chd', image: '' },
-  { id: 'sample-atari', name: 'Ejemplo Atari 2600', system: 'atari2600', url: 'https://archive.org/download/ejemplo/atari.a26', image: '' }
-];
-
-let catalog = [...DEFAULT_CATALOG];
-
-function initDB() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
-    req.onupgradeneeded = (e) => {
-      const database = e.target.result;
-      if (!database.objectStoreNames.contains('roms')) database.createObjectStore('roms', { keyPath: 'id' });
-      if (!database.objectStoreNames.contains('bios')) database.createObjectStore('bios', { keyPath: 'system' });
-    };
-    req.onsuccess = (e) => { db = e.target.result; resolve(db); };
-    req.onerror = (e) => reject(e);
-  });
-}
-
-function setMode(mode) {
-  currentMode = mode;
-  document.getElementById('btnModeTemp').className = 'mode-btn' + (mode === 'TEMP' ? ' active temp' : '');
-  document.getElementById('btnModeForever').className = 'mode-btn' + (mode === 'FOREVER' ? ' active forever' : '');
-  const statusEl = document.getElementById('statusMode');
-  if (mode === 'TEMP') {
-    statusEl.innerHTML = 'Modo: <strong style="color:var(--temp)">TEMP</strong> (Borra ROM al salir)';
-  } else {
-    statusEl.innerHTML = 'Modo: <strong style="color:var(--forever)">FOREVER</strong> (Conserva ROM en cache)';
-  }
-  renderGames();
-}
-
-async function getStoredRom(id) {
-  return new Promise((resolve) => {
-    const tx = db.transaction('roms', 'readonly');
-    const req = tx.objectStore('roms').get(id);
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror = () => resolve(null);
-  });
-}
-
-async function saveStoredRom(id, blob, mode, filename) {
-  return new Promise((resolve) => {
-    const tx = db.transaction('roms', 'readwrite');
-    tx.objectStore('roms').put({ id, blob, mode, filename, date: Date.now() });
-    tx.oncomplete = () => { updateStorageStats(); resolve(); };
-  });
-}
-
-async function deleteStoredRom(id) {
-  return new Promise((resolve) => {
-    const tx = db.transaction('roms', 'readwrite');
-    tx.objectStore('roms').delete(id);
-    tx.oncomplete = () => { updateStorageStats(); resolve(); };
-  });
-}
-
-async function getAllStoredRoms() {
-  return new Promise((resolve) => {
-    const tx = db.transaction('roms', 'readonly');
-    const req = tx.objectStore('roms').getAll();
-    req.onsuccess = () => resolve(req.result || []);
-    req.onerror = () => resolve([]);
-  });
-}
-
-async function purgeTempStorage() {
-  const all = await getAllStoredRoms();
-  for (const item of all) {
-    if (item.mode === 'TEMP') await deleteStoredRom(item.id);
-  }
-  await renderGames();
-  alert('Cache temporal limpiada. Las partidas guardadas se mantienen intactas.');
-}
-
-async function updateStorageStats() {
-  const all = await getAllStoredRoms();
-  let totalBytes = 0;
-  all.forEach(r => { if (r.blob && r.blob.size) totalBytes += r.blob.size; });
-  const mb = (totalBytes / (1024 * 1024)).toFixed(2);
-  document.getElementById('statusStorage').textContent = `Cache local: ${all.length} ROM(s) (${mb} MB)`;
-}
-
-function normalizeSystem(sysRaw) {
-  const key = (sysRaw || '').toLowerCase().trim();
-  if (SYSTEM_CORES[key]) return SYSTEM_CORES[key];
-  return { label: key.toUpperCase() || 'NES', core: key || 'nes', ext: 'zip' };
-}
-
-function resolveMediaUrl(rawPath, baseOverride) {
-  if (!rawPath) return '';
-  const clean = rawPath.trim();
-  if (/^https?:\/\//i.test(clean) || clean.startsWith('data:') || clean.startsWith('blob:')) {
-    return clean;
-  }
-  const base = (baseOverride || localStorage.getItem('webbypass_base_url') || '').trim();
-  if (base) {
-    const normalizedBase = base.endsWith('/') ? base : base + '/';
-    const normalizedPath = clean.replace(/^\.?\//, '');
-    return normalizedBase + normalizedPath;
-  }
-  return clean;
-}
-
-async function renderGames() {
-  const grid = document.getElementById('gamesGrid');
-  const query = document.getElementById('searchInput').value.toLowerCase();
-  const sysFilter = document.getElementById('systemFilter').value;
-  const cacheFilter = document.getElementById('cacheFilter').value;
-  const stored = await getAllStoredRoms();
-  const storedMap = new Map(stored.map(s => [s.id, s]));
-
-  grid.innerHTML = '';
-  filteredGamesList = catalog.filter(g => {
-    const norm = normalizeSystem(g.system);
-    const matchName = g.name.toLowerCase().includes(query);
-    const matchSys = sysFilter === 'ALL' || norm.core === sysFilter || g.system.toLowerCase() === sysFilter;
-    const isCached = storedMap.has(g.id);
-    const matchCache = cacheFilter === 'ALL' || (cacheFilter === 'CACHED' && isCached) || (cacheFilter === 'CLOUD' && !isCached);
-    return matchName && matchSys && matchCache;
-  });
-
-  if (filteredGamesList.length === 0) {
-    selectedCardIndex = 0;
-    grid.innerHTML = '<p style="color:var(--muted);">No se encontraron juegos con los filtros actuales.</p>';
-    return;
-  }
-
-  if (selectedCardIndex >= filteredGamesList.length) {
-    selectedCardIndex = Math.max(0, filteredGamesList.length - 1);
-  }
-
-  filteredGamesList.forEach((game, index) => {
-    const norm = normalizeSystem(game.system);
-    const cachedItem = storedMap.get(game.id);
-    const imgUrl = resolveMediaUrl(game.image);
-
-    const card = document.createElement('div');
-    card.className = 'card' + (index === selectedCardIndex ? ' gp-focus' : '');
-    card.dataset.index = index;
-    card.onclick = () => {
-      selectedCardIndex = index;
-      updateCardFocus(false);
-    };
-
-    const coverHtml = imgUrl
-      ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(game.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-         <div class="cover-fallback" style="display:none;">${escapeHtml(norm.label)}</div>`
-      : `<div class="cover-fallback">${escapeHtml(norm.label)}</div>`;
-
-    card.innerHTML = `
-      <div>
-        <div class="cover-wrap">
-          ${coverHtml}
-          <div class="cover-badges">
-            <span class="badge">${escapeHtml(norm.label)}</span>
-            ${cachedItem ? `<span class="badge cached">${cachedItem.mode}</span>` : '<span class="badge">NUBE</span>'}
-          </div>
-        </div>
-        <div class="card-body">
-          <div class="title">${escapeHtml(game.name)}</div>
-          <div class="meta" title="${escapeHtml(game.url)}">${escapeHtml(game.url)}</div>
-        </div>
-      </div>
-      <div class="card-actions">
-        <button class="primary" onclick="event.stopPropagation(); launchGame('${game.id}')">&#9654; Jugar (${currentMode})</button>
-        ${cachedItem ? `<button class="danger icon-btn" title="Borrar de cache local" onclick="event.stopPropagation(); removeSingleCache('${game.id}')">&#128465;</button>` : ''}
-        <button class="icon-btn" title="Quitar de la lista" onclick="event.stopPropagation(); deleteCatalogEntry('${game.id}')">&#10005;</button>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-function updateCardFocus(scrollIntoView = true) {
-  const cards = document.querySelectorAll('#gamesGrid .card');
-  cards.forEach((c, idx) => {
-    if (idx === selectedCardIndex) {
-      c.classList.add('gp-focus');
-      if (scrollIntoView) {
-        c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    } else {
-      c.classList.remove('gp-focus');
-    }
-  });
-}
-
-function getGridColumnsCount() {
-  const grid = document.getElementById('gamesGrid');
-  const cards = grid.querySelectorAll('.card');
-  if (cards.length < 2) return 1;
-  const firstTop = cards[0].offsetTop;
-  let cols = 0;
-  for (let i = 0; i < cards.length; i++) {
-    if (cards[i].offsetTop === firstTop) cols++;
-    else break;
-  }
-  return Math.max(1, cols);
-}
-
-// =========================================================================
-// MOTOR DE NAVEGACION CON MANDO BLUETOOTH (GAMEPAD API) + SALIDA RAPIDA
-// =========================================================================
-window.addEventListener('gamepadconnected', (e) => {
-  const badge = document.getElementById('gpStatusBadge');
-  badge.textContent = `Mando Conectado: ${e.gamepad.id.slice(0, 28)}`;
-  badge.classList.add('connected');
-});
-
-window.addEventListener('gamepaddisconnected', () => {
-  const badge = document.getElementById('gpStatusBadge');
-  badge.textContent = 'Mando Bluetooth: Desconectado';
-  badge.classList.remove('connected');
-});
-
-function isAnyModalOpen() {
-  return document.querySelector('.modal.open') !== null;
-}
-
-function closeAllModals() {
-  document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
-}
-
-function isPlayerOpen() {
-  return document.getElementById('playerOverlay').classList.contains('open');
-}
-
-function cycleSystemFilter(direction) {
-  const sel = document.getElementById('systemFilter');
-  const total = sel.options.length;
-  sel.selectedIndex = (sel.selectedIndex + direction + total) % total;
-  selectedCardIndex = 0;
-  renderGames();
-}
-
-function pollGamepads() {
-  const gamepads = navigator.getGamepads ? navigator.getGamepads() : [];
-  let gp = null;
-  for (let i = 0; i < gamepads.length; i++) {
-    if (gamepads[i]) { gp = gamepads[i]; break; }
-  }
-
-  if (gp) {
-    const now = performance.now();
-    const b = gp.buttons;
-    const pressed = (idx) => b[idx] && b[idx].pressed;
-    const justPressed = (idx) => pressed(idx) && !prevButtons[idx];
-
-    if (isPlayerOpen()) {
-      const selectHeld = pressed(8);
-      const startHeld = pressed(9);
-      const hud = document.getElementById('quickExitHud');
-      const fill = document.getElementById('quickExitFill');
-
-      if (selectHeld && startHeld) {
-        if (exitComboStart === 0) exitComboStart = now;
-        const elapsed = now - exitComboStart;
-        const pct = Math.min(100, (elapsed / EXIT_HOLD_MS) * 100);
-        hud.classList.add('visible');
-        fill.style.width = pct + '%';
-
-        if (elapsed >= EXIT_HOLD_MS) {
-          exitComboStart = 0;
-          hud.classList.remove('visible');
-          fill.style.width = '0%';
-          closeGame();
-        }
-      } else {
-        if (exitComboStart !== 0) {
-          exitComboStart = 0;
-          hud.classList.remove('visible');
-          fill.style.width = '0%';
-        }
-      }
-    } else if (isAnyModalOpen()) {
-      if (justPressed(1)) {
-        closeAllModals();
-      }
-    } else {
-      const axisX = gp.axes[0] || 0;
-      const axisY = gp.axes[1] || 0;
-      const up = pressed(12) || axisY < -0.55;
-      const down = pressed(13) || axisY > 0.55;
-      const left = pressed(14) || axisX < -0.55;
-      const right = pressed(15) || axisX > 0.55;
-
-      if ((up || down || left || right) && (now - lastNavTime > 170) && filteredGamesList.length > 0) {
-        const cols = getGridColumnsCount();
-        if (right) selectedCardIndex = Math.min(filteredGamesList.length - 1, selectedCardIndex + 1);
-        if (left) selectedCardIndex = Math.max(0, selectedCardIndex - 1);
-        if (down) selectedCardIndex = Math.min(filteredGamesList.length - 1, selectedCardIndex + cols);
-        if (up) selectedCardIndex = Math.max(0, selectedCardIndex - cols);
-        updateCardFocus(true);
-        lastNavTime = now;
-      }
-
-      if (justPressed(0) && filteredGamesList[selectedCardIndex]) {
-        launchGame(filteredGamesList[selectedCardIndex].id);
-      }
-
-      if (justPressed(4)) cycleSystemFilter(-1);
-      if (justPressed(5)) cycleSystemFilter(1);
-
-      if (justPressed(6) || justPressed(7)) {
-        setMode(currentMode === 'TEMP' ? 'FOREVER' : 'TEMP');
-      }
-    }
-
-    for (let i = 0; i < b.length; i++) {
-      prevButtons[i] = b[i] ? b[i].pressed : false;
-    }
-  }
-
-  requestAnimationFrame(pollGamepads);
-}
+// Interceptar controles para retransmitir
+const originalKeyDown = window.onkeydown;
+const originalKeyUp = window.onkeyup;
 
 document.addEventListener('keydown', (e) => {
-  if (isPlayerOpen()) {
-    if (e.key === 'Escape') closeGame();
-    return;
-  }
-  if (isAnyModalOpen()) {
-    if (e.key === 'Escape') closeAllModals();
-    return;
-  }
-  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-    return;
-  }
-  if (filteredGamesList.length === 0) return;
-
-  const cols = getGridColumnsCount();
-  if (e.key === 'ArrowRight') { selectedCardIndex = Math.min(filteredGamesList.length - 1, selectedCardIndex + 1); updateCardFocus(true); e.preventDefault(); }
-  else if (e.key === 'ArrowLeft') { selectedCardIndex = Math.max(0, selectedCardIndex - 1); updateCardFocus(true); e.preventDefault(); }
-  else if (e.key === 'ArrowDown') { selectedCardIndex = Math.min(filteredGamesList.length - 1, selectedCardIndex + cols); updateCardFocus(true); e.preventDefault(); }
-  else if (e.key === 'ArrowUp') { selectedCardIndex = Math.max(0, selectedCardIndex - cols); updateCardFocus(true); e.preventDefault(); }
-  else if (e.key === 'Enter' && filteredGamesList[selectedCardIndex]) {
-    launchGame(filteredGamesList[selectedCardIndex].id);
-    e.preventDefault();
-  }
+    if (Multiplayer.isConnected && Multiplayer.isHost) {
+        const keyMap = {
+            'ArrowUp': 'up', 'ArrowDown': 'down', 'ArrowLeft': 'left', 'ArrowRight': 'right',
+            'KeyZ': 'a', 'KeyX': 'b', 'Enter': 'start', 'ShiftRight': 'select'
+        };
+        if (keyMap[e.code]) {
+            Multiplayer.broadcastInput(keyMap[e.code], true);
+        }
+    }
 });
 
-// =========================================================================
-
-async function removeSingleCache(id) {
-  await deleteStoredRom(id);
-  await renderGames();
-}
-
-async function deleteCatalogEntry(id) {
-  catalog = catalog.filter(g => g.id !== id);
-  localStorage.setItem('webbypass_ejs_catalog_v3', JSON.stringify(catalog));
-  await deleteStoredRom(id);
-  await renderGames();
-}
-
-function extractFilename(url, fallbackExt) {
-  try {
-    const clean = url.split('?')[0].split('#')[0];
-    const parts = clean.split('/');
-    const last = decodeURIComponent(parts[parts.length - 1]);
-    if (last && last.includes('.')) return last;
-  } catch (e) {}
-  return `rom.${fallbackExt || 'zip'}`;
-}
-
-async function getBiosForCore(core) {
-  return new Promise((resolve) => {
-    const tx = db.transaction('bios', 'readonly');
-    const req = tx.objectStore('bios').get(core);
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror = () => resolve(null);
-  });
-}
-
-async function launchGame(id) {
-  const game = catalog.find(g => g.id === id);
-  if (!game) return;
-  activeGame = game;
-
-  const norm = normalizeSystem(game.system);
-  const resolvedRomUrl = resolveMediaUrl(game.url);
-  const overlay = document.getElementById('playerOverlay');
-  const screen = document.getElementById('playerScreen');
-  const badge = document.getElementById('playerBadge');
-  const coreBadge = document.getElementById('playerCoreBadge');
-
-  document.getElementById('playerTitle').textContent = game.name;
-  coreBadge.textContent = norm.core.toUpperCase();
-  badge.textContent = currentMode;
-  badge.style.background = currentMode === 'TEMP' ? 'var(--temp)' : 'var(--forever)';
-  badge.style.color = '#000';
-  document.getElementById('btnExportRom').style.display = 'none';
-  overlay.classList.add('open');
-
-  const cached = await getStoredRom(game.id);
-  if (cached && cached.blob) {
-    screen.innerHTML = `<div class="status-box"><h3>Iniciando ${escapeHtml(norm.label)} desde cache local...</h3></div>`;
-    await bootEmulatorJS(game, cached.blob, cached.filename || extractFilename(resolvedRomUrl, norm.ext), norm.core);
-    return;
-  }
-
-  screen.innerHTML = `
-    <div class="status-box">
-      <h3>Descargando ROM bajo demanda...</h3>
-      <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">Consola: <strong>${escapeHtml(norm.label)}</strong> | Modo: <strong>${currentMode}</strong></p>
-      <div class="progress-wrap"><div id="dlBar" class="progress-bar"></div></div>
-      <p id="dlStatus" style="font-size:0.85rem; color:var(--accent);">Conectando al servidor...</p>
-    </div>
-  `;
-
-  try {
-    const response = await fetch(resolvedRomUrl);
-    if (!response.ok) throw new Error(`HTTP ${response.status} (${response.statusText})`);
-
-    const contentLength = +response.headers.get('Content-Length') || 0;
-    const reader = response.body.getReader();
-    let received = 0;
-    const chunks = [];
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      chunks.push(value);
-      received += value.length;
-      if (contentLength > 0) {
-        const pct = Math.min(100, Math.round((received / contentLength) * 100));
-        document.getElementById('dlBar').style.width = pct + '%';
-        document.getElementById('dlStatus').textContent = `${(received / 1048576).toFixed(2)} MB / ${(contentLength / 1048576).toFixed(2)} MB (${pct}%)`;
-      } else {
-        document.getElementById('dlBar').style.width = '65%';
-        document.getElementById('dlStatus').textContent = `Descargados ${(received / 1048576).toFixed(2)} MB...`;
-      }
+document.addEventListener('keyup', (e) => {
+    if (Multiplayer.isConnected && Multiplayer.isHost) {
+        const keyMap = {
+            'ArrowUp': 'up', 'ArrowDown': 'down', 'ArrowLeft': 'left', 'ArrowRight': 'right',
+            'KeyZ': 'a', 'KeyX': 'b', 'Enter': 'start', 'ShiftRight': 'select'
+        };
+        if (keyMap[e.code]) {
+            Multiplayer.broadcastInput(keyMap[e.code], false);
+        }
     }
-
-    const blob = new Blob(chunks);
-    const filename = game.filename || extractFilename(resolvedRomUrl, norm.ext);
-
-    await saveStoredRom(game.id, blob, currentMode, filename);
-    await renderGames();
-    await bootEmulatorJS(game, blob, filename, norm.core);
-
-  } catch (err) {
-    screen.innerHTML = `
-      <div class="status-box" style="border:1px solid var(--danger); border-radius:10px; background:#141824;">
-        <h3 style="color:var(--danger);">No se pudo descargar la ROM</h3>
-        <p style="margin:12px 0; font-size:0.9rem; color:var(--muted);">
-          Detalle: ${escapeHtml(err.message)}.<br><br>
-          Verifica que el enlace sea directo y permita CORS (como Archive.org o GitHub Releases).
-        </p>
-        <button onclick="closeGame()">Volver al catalogo (o pulsa Select + Start)</button>
-      </div>
-    `;
-  }
-}
-
-async function bootEmulatorJS(game, blob, filename, core) {
-  if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
-  if (activeBiosUrl) URL.revokeObjectURL(activeBiosUrl);
-
-  activeBlobUrl = URL.createObjectURL(blob);
-  document.getElementById('btnExportRom').style.display = 'inline-block';
-
-  const screen = document.getElementById('playerScreen');
-  screen.innerHTML = `<div id="gameContainer"><div id="game"></div></div>`;
-
-  delete window.EJS_emulator;
-  const oldLoader = document.getElementById('ejs-loader-script');
-  if (oldLoader) oldLoader.remove();
-
-  window.EJS_player = '#game';
-  window.EJS_core = core;
-  window.EJS_gameName = game.name;
-  window.EJS_gameUrl = activeBlobUrl;
-  window.EJS_pathtodata = EJS_CDN_BASE;
-  window.EJS_startOnLoaded = true;
-  window.EJS_language = 'es-ES';
-  window.EJS_color = '#00e5ff';
-
-  const biosRecord = await getBiosForCore(core);
-  if (biosRecord && biosRecord.blob) {
-    activeBiosUrl = URL.createObjectURL(biosRecord.blob);
-    window.EJS_biosUrl = activeBiosUrl;
-  } else {
-    delete window.EJS_biosUrl;
-  }
-
-  const script = document.createElement('script');
-  script.id = 'ejs-loader-script';
-  script.src = EJS_CDN_BASE + 'loader.js';
-  script.onerror = () => {
-    screen.innerHTML = `
-      <div class="status-box">
-        <h3 style="color:var(--danger);">Error al cargar EmulatorJS</h3>
-        <p style="color:var(--muted); margin:10px 0;">Comprueba tu conexion a internet para descargar el nucleo <strong>${escapeHtml(core)}</strong>.</p>
-        <button onclick="closeGame()">Cerrar</button>
-      </div>
-    `;
-  };
-  document.body.appendChild(script);
-}
-
-function exportCurrentBlob() {
-  if (!activeBlobUrl || !activeGame) return;
-  const norm = normalizeSystem(activeGame.system);
-  const a = document.createElement('a');
-  a.href = activeBlobUrl;
-  a.download = extractFilename(activeGame.url, norm.ext);
-  a.click();
-}
-
-async function closeGame() {
-  document.getElementById('quickExitHud').classList.remove('visible');
-  const screen = document.getElementById('playerScreen');
-  screen.innerHTML = '';
-
-  const oldLoader = document.getElementById('ejs-loader-script');
-  if (oldLoader) oldLoader.remove();
-
-  if (activeBlobUrl) {
-    URL.revokeObjectURL(activeBlobUrl);
-    activeBlobUrl = null;
-  }
-  if (activeBiosUrl) {
-    URL.revokeObjectURL(activeBiosUrl);
-    activeBiosUrl = null;
-  }
-
-  if (activeGame && currentMode === 'TEMP') {
-    await deleteStoredRom(activeGame.id);
-  }
-
-  activeGame = null;
-  document.getElementById('playerOverlay').classList.remove('open');
-  await renderGames();
-}
-
-function openAddSingleModal() { document.getElementById('addSingleModal').classList.add('open'); }
-function openImportModal() {
-  document.getElementById('remoteXmlUrl').value = localStorage.getItem('webbypass_remote_xml') || '';
-  document.getElementById('baseMediaUrl').value = localStorage.getItem('webbypass_base_url') || '';
-  document.getElementById('importModal').classList.add('open');
-}
-function openBiosModal() { document.getElementById('biosModal').classList.add('open'); updateBiosStatus(); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-function saveSingleGame() {
-  const name = document.getElementById('singleName').value.trim();
-  const system = document.getElementById('singleSystem').value;
-  const url = document.getElementById('singleUrl').value.trim();
-  const image = document.getElementById('singleImage').value.trim();
-  const ext = document.getElementById('singleExt').value.trim().replace('.', '');
-
-  if (!name || !url) {
-    alert('Ingresa al menos el nombre y la URL directa de la ROM.');
-    return;
-  }
-
-  catalog.unshift({
-    id: 'game-' + Date.now(),
-    name,
-    system,
-    url,
-    image,
-    filename: ext ? `${name.replace(/[^a-z0-9]/gi, '_')}.${ext}` : undefined
-  });
-
-  localStorage.setItem('webbypass_ejs_catalog_v3', JSON.stringify(catalog));
-  document.getElementById('singleName').value = '';
-  document.getElementById('singleUrl').value = '';
-  document.getElementById('singleImage').value = '';
-  closeModal('addSingleModal');
-  renderGames();
-}
-
-function handleFileUpload(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => { document.getElementById('importText').value = ev.target.result; };
-  reader.readAsText(file);
-}
-
-function parseCatalogString(raw, baseOverride) {
-  const items = [];
-  if (raw.startsWith('<')) {
-    const parser = new DOMParser();
-    const xml = parser.parseFromString(raw, 'text/xml');
-    const games = xml.querySelectorAll('game');
-    games.forEach((node, idx) => {
-      const name = node.querySelector('name')?.textContent?.trim();
-      const rawPath = node.querySelector('path')?.textContent?.trim();
-      const rawImg = (
-        node.querySelector('image')?.textContent ||
-        node.querySelector('thumbnail')?.textContent ||
-        node.querySelector('boxart')?.textContent ||
-        node.querySelector('cover')?.textContent || ''
-      ).trim();
-      const sys = node.querySelector('system')?.textContent?.trim() || guessSystemFromUrl(rawPath);
-
-      if (name && rawPath) {
-        items.push({
-          id: 'xml-' + idx + '-' + hashStr(name + rawPath),
-          name,
-          system: sys,
-          url: resolveMediaUrl(rawPath, baseOverride),
-          image: resolveMediaUrl(rawImg, baseOverride)
-        });
-      }
-    });
-  } else {
-    const data = JSON.parse(raw);
-    const list = Array.isArray(data) ? data : (data.games || []);
-    list.forEach((item, idx) => {
-      const rawPath = (item.url || item.path || '').trim();
-      const rawImg = (item.image || item.thumbnail || item.cover || '').trim();
-      if (item.name && rawPath) {
-        items.push({
-          id: 'json-' + idx + '-' + hashStr(item.name + rawPath),
-          name: item.name,
-          system: item.system || guessSystemFromUrl(rawPath),
-          url: resolveMediaUrl(rawPath, baseOverride),
-          image: resolveMediaUrl(rawImg, baseOverride)
-        });
-      }
-    });
-  }
-  return items;
-}
-
-function processManualImport() {
-  const raw = document.getElementById('importText').value.trim();
-  const baseUrl = document.getElementById('baseMediaUrl').value.trim();
-  if (baseUrl) localStorage.setItem('webbypass_base_url', baseUrl);
-  if (!raw) return;
-
-  try {
-    const parsed = parseCatalogString(raw, baseUrl);
-    if (parsed.length > 0) {
-      catalog = [...parsed, ...catalog];
-      localStorage.setItem('webbypass_ejs_catalog_v3', JSON.stringify(catalog));
-      renderGames();
-      closeModal('importModal');
-      alert(`Se importaron ${parsed.length} juegos con sus caratulas.`);
-    } else {
-      alert('No se encontraron juegos validos en el texto.');
-    }
-  } catch (e) {
-    alert('Error al leer XML o JSON: ' + e.message);
-  }
-}
-
-async function fetchAndSaveRemoteXml() {
-  const xmlUrl = document.getElementById('remoteXmlUrl').value.trim();
-  const baseUrl = document.getElementById('baseMediaUrl').value.trim();
-  if (!xmlUrl) return;
-
-  localStorage.setItem('webbypass_remote_xml', xmlUrl);
-  if (baseUrl) localStorage.setItem('webbypass_base_url', baseUrl);
-
-  const ok = await loadExternalXml(xmlUrl, baseUrl, true);
-  if (ok) closeModal('importModal');
-}
-
-async function loadExternalXml(xmlUrl, baseUrl, notifyUser) {
-  const statusXml = document.getElementById('statusXml');
-  statusXml.textContent = `Cargando XML: ${xmlUrl}...`;
-  try {
-    const resp = await fetch(xmlUrl, { cache: 'no-store' });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const text = await resp.text();
-    const parsed = parseCatalogString(text.trim(), baseUrl);
-    if (parsed.length > 0) {
-      catalog = parsed;
-      localStorage.setItem('webbypass_ejs_catalog_v3', JSON.stringify(catalog));
-      statusXml.innerHTML = `XML activo: <strong style="color:var(--accent)">${escapeHtml(xmlUrl)}</strong> (${parsed.length} juegos)`;
-      await renderGames();
-      if (notifyUser) alert(`Catalogo sincronizado: ${parsed.length} juegos cargados.`);
-      return true;
-    } else {
-      throw new Error('El XML no contiene etiquetas <game> validas');
-    }
-  } catch (err) {
-    statusXml.textContent = `Fuente XML: Modo local (${catalog.length} juegos)`;
-    if (notifyUser) alert(`No se pudo cargar el XML externo (${err.message}).`);
-    return false;
-  }
-}
-
-function resetCatalogToDefault() {
-  localStorage.removeItem('webbypass_ejs_catalog_v3');
-  localStorage.removeItem('webbypass_remote_xml');
-  catalog = [...DEFAULT_CATALOG];
-  document.getElementById('statusXml').textContent = 'Fuente XML: Ejemplos integrados';
-  renderGames();
-  closeModal('importModal');
-}
-
-function guessSystemFromUrl(url) {
-  const lower = (url || '').toLowerCase();
-  if (lower.includes('.a26')) return 'atari2600';
-  if (lower.includes('.a52')) return 'atari5200';
-  if (lower.includes('.a78')) return 'atari7800';
-  if (lower.includes('.nes')) return 'nes';
-  if (lower.includes('.sfc') || lower.includes('.smc')) return 'snes';
-  if (lower.includes('.z64') || lower.includes('.n64') || lower.includes('.v64')) return 'n64';
-  if (lower.includes('.chd') || lower.includes('.pbp') || lower.includes('.iso')) return 'psx';
-  if (lower.includes('cps1')) return 'fbalpha2012_cps1';
-  if (lower.includes('cps2')) return 'fbalpha2012_cps2';
-  return 'mame2003';
-}
-
-async function uploadBiosFile(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const sys = document.getElementById('biosSystem').value;
-  const tx = db.transaction('bios', 'readwrite');
-  tx.objectStore('bios').put({ system: sys, name: file.name, blob: file });
-  tx.oncomplete = () => {
-    updateBiosStatus();
-    alert(`BIOS "${file.name}" guardada para ${sys.toUpperCase()}.`);
-  };
-}
-
-async function updateBiosStatus() {
-  const sys = document.getElementById('biosSystem').value;
-  const b = await getBiosForCore(sys);
-  document.getElementById('biosStatus').textContent = b
-    ? `BIOS activa para ${sys.toUpperCase()}: ${b.name}`
-    : `Sin BIOS configurada para ${sys.toUpperCase()}`;
-}
-document.getElementById('biosSystem').addEventListener('change', updateBiosStatus);
-
-function hashStr(str) {
-  let h = 0;
-  for (let i = 0; i < str.length; i++) {
-    h = ((h << 5) - h) + str.charCodeAt(i);
-    h |= 0;
-  }
-  return Math.abs(h).toString(36);
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-}
-
-window.addEventListener('beforeunload', async () => {
-  if (activeGame && currentMode === 'TEMP') {
-    await deleteStoredRom(activeGame.id);
-  }
 });
 
-(async function boot() {
-  await initDB();
+function openMultiplayerModal() {
+    document.getElementById('multiplayer-modal').classList.add('active');
+    if (!Multiplayer.socket) Multiplayer.init();
+}
+function closeMultiplayerModal() {
+    document.getElementById('multiplayer-modal').classList.remove('active');
+}
+function toggleMultiplayerInGame() {
+    if (!Multiplayer.isConnected) {
+        openMultiplayerModal();
+    } else {
+        if (confirm('¿Desconectar multijugador?')) {
+            Multiplayer.close();
+        }
+    }
+}
 
-  const savedCat = localStorage.getItem('webbypass_ejs_catalog_v3');
-  if (savedCat) {
-    try { catalog = JSON.parse(savedCat); } catch(e) {}
-  }
+// ==================== BASE DE DATOS Y JUEGOS ====================
+const juegosDatabase = [];
+function agregarJuegos(lista) { juegosDatabase.push(...lista); }
 
-  const params = new URLSearchParams(window.location.search);
-  const paramXml = params.get('xml');
-  const paramBase = params.get('base') || localStorage.getItem('webbypass_base_url') || '';
-  if (paramBase) localStorage.setItem('webbypass_base_url', paramBase);
+const equivalenciaNucleos = {
+    '2600': 'atari2600', 'a2600': 'atari2600', 'gbc': 'gba',
+    'sms': 'genesis_plus_gx', 'gamegear': 'genesis_plus_gx', 'megadrive': 'genesis_plus_gx', 'all': null
+};
 
-  const savedRemoteXml = localStorage.getItem('webbypass_remote_xml');
-  const targetXml = paramXml || savedRemoteXml || './gamelist.xml';
+const platformExtensions = {
+    'all': '.zip,.7z,.bin,.rom,.nes,.smc,.sfc,.fig,.md,.gen,.smd,.32x,.gg,.sms,.iso,.chd,.cue,.pbp,.img,.n64,.v64,.z64,.gb,.gbc,.gba,.pce,.sgx,.ccd,.m3u,.ngp,.ngc,.lnx,.jag,.ws,.wsc,.vb,.dsk,.tap,.z80,.sna,.cdt,.fdi,.d64,.g64,.prg,.adf,.ipf,.dms,.exe,.com,.bat',
+    '2600': '.a26,.bin,.rom,.zip', 'nes': '.nes,.nez,.unf,.unif,.fds,.bin,.zip',
+    'snes': '.smc,.sfc,.fig,.srm,.zip', 'n64': '.n64,.v64,.z64,.rom,.bin,.zip',
+    'gb': '.gb,.dmg,.bin,.zip', 'gbc': '.gbc,.gb,.zip', 'gba': '.gba,.agb,.bin,.zip',
+    'sega32x': '.32x,.bin,.smd,.zip', 'gamegear': '.gg,.bin,.sms,.zip',
+    'megadrive': '.md,.gen,.smd,.bin,.zip', 'sms': '.sms,.bin,.gg,.zip',
+    'psx': '.bin,.cue,.iso,.chd,.pbp,.img,.ccd,.m3u,.zip', 'psp': '.iso,.cso,.pbp,.zip',
+    'cps1': '.zip,.7z', 'cps2': '.zip,.7z', 'cps3': '.zip,.7z', 'mame': '.zip,.7z',
+    'neogeo': '.zip,.7z', 'fba': '.zip,.7z', 'vb': '.vb,.bin,.zip',
+    'ws': '.ws,.wsc,.bin,.zip', 'wsc': '.wsc,.ws,.bin,.zip',
+    'pcengine': '.pce,.sgx,.bin,.zip', 'pcenginecd': '.ccd,.cue,.chd,.m3u,.zip',
+    'gx4000': '.cdt,.sna,.tap,.dsk,.zip', 'cpc': '.cdt,.sna,.tap,.dsk,.zip',
+    'msx': '.rom,.mx1,.mx2,.dsk,.cas,.zip', 'zx': '.tap,.z80,.sna,.cdt,.dsk,.zip',
+    'c64': '.d64,.g64,.prg,.tap,.zip', 'amiga': '.adf,.ipf,.dms,.zip', 'dos': '.exe,.com,.bat,.iso,.zip'
+};
 
-  await updateStorageStats();
-  await renderGames();
-  requestAnimationFrame(pollGamepads);
+const consoleDetails = {
+    all: { name: "TODOS LOS JUEGOS", icon: "layout-grid", color: "from-slate-700 to-slate-800" },
+    gba: { name: "GAME BOY ADVANCE", icon: "gamepad-2", color: "from-purple-600 to-indigo-900" },
+    atari2600: { name: "ATARI 2600", icon: "joystick", color: "from-amber-700 to-orange-900" },
+    nes: { name: "NINTENDO NES", icon: "box", color: "from-red-600 to-red-950" },
+    snes: { name: "SUPER NINTENDO", icon: "layers", color: "from-blue-600 to-indigo-950" },
+    n64: { name: "NINTENDO 64", icon: "triangle", color: "from-green-600 to-emerald-950" },
+    gb: { name: "GAME BOY", icon: "smartphone", color: "from-olive-600 to-slate-800" },
+    gbc: { name: "GAME BOY COLOR", icon: "palette", color: "from-pink-600 to-purple-950" },
+    sega32x: { name: "SEGA 32X", icon: "zap", color: "from-yellow-600 to-amber-950" },
+    gamegear: { name: "SEGA GAME GEAR", icon: "tv", color: "from-cyan-600 to-blue-950" },
+    megadrive: { name: "SEGA GENESIS", icon: "disc", color: "from-blue-700 to-slate-900" },
+    sms: { name: "MASTER SYSTEM", icon: "grid", color: "from-sky-600 to-blue-900" },
+    psx: { name: "PLAYSTATION 1", icon: "play-circle", color: "from-gray-600 to-slate-900" },
+    psp: { name: "PLAYSTATION PORTABLE", icon: "credit-card", color: "from-blue-500 to-slate-950" },
+    cps1: { name: "CAPCOM CPS-1", icon: "shield", color: "from-yellow-500 to-orange-900" },
+    cps2: { name: "CAPCOM CPS-2", icon: "shield-alert", color: "from-emerald-500 to-teal-900" },
+    cps3: { name: "CAPCOM CPS-3", icon: "shield-check", color: "from-cyan-500 to-blue-900" },
+    mame: { name: "MAME (ARCADE)", icon: "cpu", color: "from-red-700 to-neutral-900" }
+};
 
-  await loadExternalXml(targetXml, paramBase, false);
-})();
+let activeFilters = { console: 'all' };
+let db;
+const dbRequest = indexedDB.open("RetroOS_ROMs_Cache", 1);
+dbRequest.onupgradeneeded = (e) => {
+    let database = e.target.result;
+    if (!database.objectStoreNames.contains("roms")) database.createObjectStore("roms", { keyPath: "title" });
+};
+dbRequest.onsuccess = (e) => { db = e.target.result; renderGames(); };
+
+function cleanString(str) {
+    if (!str) return '';
+    return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\w\s]/g, "").trim();
+}
+
+function toggleFullscreen(enter = true) {
+    const docEl = document.documentElement;
+    if (enter) {
+        if (docEl.requestFullscreen) docEl.requestFullscreen();
+        else if (docEl.mozRequestFullScreen) docEl.mozRequestFullScreen();
+        else if (docEl.webkitRequestFullscreen) docEl.webkitRequestFullscreen();
+        else if (docEl.msRequestFullscreen) docEl.msRequestFullscreen();
+    } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.mozCancelFullScreen) document.mozCancelFullScreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        else if (document.msExitFullscreen) document.msExitFullscreen();
+    }
+}
+
+function openSearchModal() {
+    document.getElementById('search-modal-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(focusSearchInput, 100);
+}
+function closeSearchModal() {
+    document.getElementById('search-modal-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+    document.getElementById('search-input').value = '';
+    document.getElementById('search-results').innerHTML = '<p class="text-slate-400 text-sm text-center py-4">Escribe el nombre de un juego para buscar</p>';
+}
+function focusSearchInput() { document.getElementById('search-input').focus(); }
+
+function performSearch(query) {
+    const resultsContainer = document.getElementById('search-results');
+    const cleanQuery = cleanString(query);
+    if (!cleanQuery) {
+        resultsContainer.innerHTML = '<p class="text-slate-400 text-sm text-center py-4">Escribe el nombre de un juego para buscar</p>';
+        return;
+    }
+    const matches = juegosDatabase.filter(game => cleanString(game.title).includes(cleanQuery));
+    if (matches.length === 0) {
+        resultsContainer.innerHTML = `<div class="search-no-results"><i data-lucide="search-x" class="w-8 h-8 mx-auto mb-2 text-slate-500"></i><p>No se encontraron juegos para: <strong>"${query}"</strong></p></div>`;
+        lucide.createIcons(); return;
+    }
+    resultsContainer.innerHTML = matches.map(game => {
+        const consoleName = consoleDetails[game.system]?.name || game.system.toUpperCase();
+        return `<div class="search-result-item" data-game-src="${game.src || ''}" data-game-title="${game.title.replace(/'/g, "\\'")}" data-game-system="${game.system}"><div class="search-result-title">${game.title}</div><div class="search-result-platform">${consoleName}</div></div>`;
+    }).join('');
+    document.querySelectorAll('.search-result-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const src = item.dataset.gameSrc;
+            const title = item.dataset.gameTitle;
+            const system = item.dataset.gameSystem;
+            closeSearchModal();
+            if (src) launchEmulatorJS(src, title, system);
+            else { activeFilters.console = system; document.getElementById('console-filter').value = system; renderGames(); }
+        });
+    });
+    lucide.createIcons();
+}
+
+function handleLocalROM(input, gameTitle, consoleType) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    if (db) {
+        const transaction = db.transaction(["roms"], "readwrite");
+        const store = transaction.objectStore("roms");
+        store.put({ title: gameTitle, fileData: file });
+        transaction.oncomplete = () => { renderGames(); };
+    }
+    const localRomUrl = URL.createObjectURL(file);
+    launchEmulatorJS(localRomUrl, gameTitle, consoleType);
+}
+function playCachedROM(gameTitle, consoleType) {
+    if (!db) return;
+    const transaction = db.transaction(["roms"], "readonly");
+    const store = transaction.objectStore("roms");
+    const request = store.get(gameTitle);
+    request.onsuccess = (e) => {
+        const record = e.target.result;
+        if (record && record.fileData) {
+            const localRomUrl = URL.createObjectURL(record.fileData);
+            launchEmulatorJS(localRomUrl, gameTitle, consoleType);
+        }
+    };
+}
+
+function resetEmulator() {
+    if (window.EJS_emulator) {
+        try { window.EJS_emulator.restart(); }
+        catch(e) { location.reload(); }
+    }
+}
+
+function renderGames() {
+    const content = document.getElementById('games-content');
+    const noResults = document.getElementById('no-results');
+    content.innerHTML = '';
+    let filtered = activeFilters.console !== 'all' ? juegosDatabase.filter(g => g.system === activeFilters.console) : juegosDatabase;
+    document.getElementById('global-counter').textContent = `${filtered.length} / ${juegosDatabase.length} ROMS`;
+    if (filtered.length === 0) { noResults.classList.remove('hidden'); return; }
+    noResults.classList.add('hidden');
+    const grouped = {};
+    filtered.forEach(g => { if (!grouped[g.system]) grouped[g.system] = []; grouped[g.system].push(g); });
+    Object.entries(grouped).forEach(([system, games]) => {
+        const section = document.createElement('div');
+        section.className = 'platform-section';
+        section.innerHTML = `<h3 class="platform-title">${consoleDetails[system]?.name || system.toUpperCase()}</h3>`;
+        const carousel = document.createElement('div');
+        carousel.className = 'carousel-container';
+        games.forEach(game => {
+            const card = document.createElement('div');
+            card.className = "game-card bg-slate-900/60 backdrop-blur border border-slate-800/80 hover:border-rose-500 rounded-xl p-3 flex flex-col justify-between transition-all group relative overflow-hidden active:scale-[0.98]";
+            const safeTitle = game.title.replace(/'/g, "\\'");
+            const inputId = `file-${safeTitle.replace(/\s+/g, '-')}`;
+            
+            if (db) {
+                const transaction = db.transaction(["roms"], "readonly");
+                const store = transaction.objectStore("roms");
+                const request = store.get(game.title);
+                request.onsuccess = (e) => {
+                    if (e.target.result) {
+                        const actionContainer = document.getElementById(`actions-${safeTitle.replace(/\s+/g, '-')}`);
+                        if (actionContainer) {
+                            actionContainer.innerHTML = `
+                                <button onclick="playCachedROM('${safeTitle}', '${game.system}')" class="bg-emerald-600 hover:bg-emerald-500 text-white rounded px-2 py-1 text-[10px] font-bold uppercase transition-colors flex items-center gap-0.5">
+                                    <i data-lucide="play" class="w-2.5 h-2.5 fill-white"></i> JUGAR
+                                </button>
+                                <label class="bg-slate-800 hover:bg-slate-700 text-slate-300 rounded p-1 text-[10px] font-bold uppercase transition-colors flex items-center cursor-pointer" title="Cambiar archivo">
+                                    <i data-lucide="refresh-cw" class="w-2.5 h-2.5"></i>
+                                    <input type="file" accept=".zip,.bin,.nes,.smc,.sfc,.n64,.gb,.gbc,.gba,.32x,.gg,.gen,.md,.sms,.pbp,.iso,.chd" class="hidden" 
+                                        onchange="handleLocalROM(this, '${safeTitle}', '${game.system}')">
+                                </label>
+                            `;
+                            lucide.createIcons();
+                        }
+                    }
+                };
+            }
+
+            card.innerHTML = `
+                <div>
+                    ${game.img ? `<div class="game-image-container"><img src="${game.img}" alt="${game.title}" class="game-image"></div>` : ''}
+                    <h3 class="game-title brand-font">${game.title}</h3>
+                </div>
+                <div class="mt-2 pt-1.5 border-t border-slate-950 flex items-center justify-between">
+                    <span class="text-[9px] font-black uppercase text-slate-400 tracking-tighter bg-slate-950 px-1 py-0.5 rounded border border-slate-800">${consoleDetails[game.system]?.name || game.system.toUpperCase()}</span>
+                    <div class="flex gap-1 items-center" id="actions-${safeTitle.replace(/\s+/g, '-')}">
+                        ${game.src ? `
+                            <button onclick="launchEmulatorJS('${game.src}', '${safeTitle}', '${game.system}')" class="bg-blue-600 hover:bg-blue-500 text-white rounded px-2 py-1 text-[10px] font-bold uppercase transition-colors flex items-center gap-0.5">
+                                <i data-lucide="play" class="w-2.5 h-2.5 fill-white"></i> JUGAR
+                            </button>
+                        ` : `
+                            <label class="bg-rose-600 hover:bg-rose-500 text-white rounded px-2 py-1 text-[10px] font-bold uppercase transition-colors flex items-center gap-0.5 cursor-pointer">
+                                <i data-lucide="upload" class="w-2.5 h-2.5"></i> CARGAR
+                                <input type="file" id="${inputId}" accept="${platformExtensions[game.system] || platformExtensions.all}" class="hidden" 
+                                    onchange="handleLocalROM(this, '${safeTitle}', '${game.system}')">
+                            </label>
+                        `}
+                        <button onclick="resetEmulator()" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition-colors flex-shrink-0" title="Reiniciar emulador">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            carousel.appendChild(card);
+        });
+        section.appendChild(carousel);
+        content.appendChild(section);
+    });
+    lucide.createIcons();
+}
+
+function launchEmulatorJS(romUrl, gameTitle, consoleType) {
+    const emulatorSection = document.getElementById('emulator-section');
+    const container = document.getElementById('emulator-container');
+    emulatorSection.classList.remove('hidden');
+    toggleFullscreen(true);
+    container.innerHTML = '<div id="ejs-player" class="w-full h-full"></div>';
+    let nucleoCorrecto = equivalenciaNucleos[consoleType] || consoleType;
+    if (nucleoCorrecto === null) nucleoCorrecto = consoleType;
+    window.EJS_player = '#ejs-player';
+    window.EJS_core = ['mame', 'cps1', 'cps2', 'cps3', 'neogeo', 'fba'].includes(nucleoCorrecto) ? 'mame' : nucleoCorrecto;
+    window.EJS_gameUrl = romUrl; 
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/'; 
+    window.EJS_startOnLoaded = true; 
+    window.EJS_Settings = { buttons: { fullscreen: false } };
+    const loaderScript = document.createElement('script');
+    loaderScript.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
+    container.appendChild(loaderScript);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    renderGames();
+    
+    document.getElementById('open-search-btn').addEventListener('click', openSearchModal);
+    document.getElementById('search-modal-overlay').addEventListener('click', e => e.target === e.currentTarget && closeSearchModal());
+    document.getElementById('search-input').addEventListener('input', e => performSearch(e.target.value));
+    
+    document.getElementById('open-multiplayer-btn').addEventListener('click', openMultiplayerModal);
+    document.getElementById('create-room').addEventListener('click', () => Multiplayer.createRoom());
+    document.getElementById('join-room').addEventListener('click', () => {
+        const id = document.getElementById('join-room-id').value;
+        Multiplayer.joinRoom(id);
+    });
+    document.getElementById('copy-room').addEventListener('click', () => {
+        const id = document.getElementById('room-id').value;
+        if (id) {
+            navigator.clipboard.writeText(id).then(() => alert('Código copiado ✅'));
+        }
+    });
+    
+    document.getElementById('exit-emulator').addEventListener('click', () => {
+        Multiplayer.close();
+        location.reload();
+    });
+    document.getElementById('console-filter').addEventListener('change', e => { activeFilters.console = e.target.value; renderGames(); });
+    document.getElementById('fullscreen-toggle').addEventListener('click', () => {
+        if (!document.fullscreenElement) { toggleFullscreen(true); document.getElementById('fullscreen-toggle').innerHTML = '<i data-lucide="minimize-2" class="w-6 h-6"></i>'; }
+        else { toggleFullscreen(false); document.getElementById('fullscreen-toggle').innerHTML = '<i data-lucide="maximize-2" class="w-6 h-6"></i>'; }
+        lucide.createIcons();
+    });
+    const handleOrientationChange = () => {
+        const isLandscape = window.matchMedia("(orientation: landscape)").matches;
+        if (isLandscape && document.getElementById('emulator-section').classList.contains('hidden')) toggleFullscreen(true);
+    };
+    (screen.orientation || window).addEventListener('change', handleOrientationChange);
+});
 </script>
+
+<script src="juegos-atari2600.js"></script>
+<script src="juegos-nes.js"></script>
+<script src="juegos-snes.js"></script>
+<script src="juegos-n64.js"></script>
+<script src="juegos-gb.js"></script>
+<script src="juegos-gbc.js"></script>
+<script src="juegos-gba.js"></script>
+<script src="juegos-sega32x.js"></script>
+<script src="juegos-gamegear.js"></script>
+<script src="juegos-mame.js"></script>
+<script src="juegos-cps1.js"></script>
+<script src="juegos-cps2.js"></script>
+<script src="juegos-cps3.js"></script>
+<script src="juegos-megadrive.js"></script>
+<script src="juegos-sms.js"></script>
+<script src="juegos-psx.js"></script>
+<script src="juegos-psp.js"></script>
+
 </body>
 </html>
