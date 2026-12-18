@@ -386,6 +386,33 @@
             0%, 100% { opacity: 1; }
             50% { opacity: 0.4; }
         }
+
+        /* ✅ OPTIMIZACIONES ESPECIALES PARA TV BOX */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        html, body {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        button, label, select {
+            min-height: 42px;
+            cursor: pointer;
+        }
+        .game-card, button, label, select, .search-result-item {
+            outline: none;
+        }
+        .game-card:focus, button:focus, label:focus, select:focus, .search-result-item:focus {
+            outline: 3px solid #facc15;
+            outline-offset: 2px;
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        * {
+            scrollbar-width: none;
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 h-screen w-screen flex flex-col md:flex-row antialiased select-none overflow-hidden">
@@ -428,8 +455,18 @@
                 
                 <p class="text-[10px] text-slate-400 mt-2">
                     ⚡ Usa WebRTC: conexión directa entre pares. Si no conecta, revisa tu red o usa el mismo Wi-Fi.
-                </p>
-            </div>
+                
+
+
+
+
+
+
+
+
+
+
+
         </div>
     </div>
 
@@ -453,8 +490,7 @@
     <div class="portrait-warning fixed inset-0 bg-slate-950 z-[100] hidden flex-col bg-cover bg-center bg-no-repeat">
         <div class="w-full p-3 flex-shrink-0">
             <div class="ad-block p-3 flex flex-col items-center justify-center min-h-[80px]">
-       
-       <!--PUBLICIDAD -->       <script>atOptions={'key':'fe97f35db479c23178357ff71b2b8972','format':'iframe','height':250,'width':300,'params':{}};</script>
+                <script>atOptions={'key':'fe97f35db479c23178357ff71b2b8972','format':'iframe','height':250,'width':300,'params':{}};</script>
                 <script src="https://www.highperformanceformat.com/fe97f35db479c23178357ff71b2b8972/invoke.js"></script>
             </div>
         </div>
@@ -467,8 +503,7 @@
         </div>
         <div class="w-full p-3 flex-shrink-0">
             <div class="ad-block p-3 flex flex-col items-center justify-center min-h-[80px]">
-            
-            <!--PUBLICIDAD-->    <script>atOptions={'key':'fe97f35db479c23178357ff71b2b8972','format':'iframe','height':250,'width':300,'params':{}};</script>
+                <script>atOptions={'key':'fe97f35db479c23178357ff71b2b8972','format':'iframe','height':250,'width':300,'params':{}};</script>
                 <script src="https://www.highperformanceformat.com/fe97f35db479c23178357ff71b2b8972/invoke.js"></script>
             </div>
         </div>
@@ -597,7 +632,6 @@ const Multiplayer = {
     },
     
     init() {
-        // Servidor de señalización — puedes alojar el tuyo o usar uno público
         this.socket = io('wss://retro-signal.up.railway.app', { 
             transports: ['websocket'],
             reconnection: true,
@@ -695,11 +729,9 @@ const Multiplayer = {
             console.log('Canal de datos abierto');
         };
         this.dataChannel.onmessage = (e) => {
-            // Reenvía entrada del jugador remoto al emulador
             if (window.EJS_emulator && this.isHost) {
                 try {
                     const input = JSON.parse(e.data);
-                    // Mapea al jugador 2
                     this.injectRemoteInput(input);
                 } catch(err) {}
             }
@@ -726,7 +758,6 @@ const Multiplayer = {
     },
 
     injectRemoteInput(input) {
-        // Inyecta controles del jugador remoto
         const mapping = {
             'up': 'ArrowUp', 'down': 'ArrowDown', 'left': 'ArrowLeft', 'right': 'ArrowRight',
             'a': 'KeyZ', 'b': 'KeyX', 'start': 'Enter', 'select': 'ShiftRight'
@@ -744,6 +775,23 @@ const Multiplayer = {
     broadcastInput(key, pressed) {
         if (this.dataChannel && this.dataChannel.readyState === 'open' && this.isHost) {
             this.dataChannel.send(JSON.stringify({ key, pressed }));
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         }
     },
 
@@ -1022,8 +1070,7 @@ function renderGames() {
                         ` : `
                             <label class="bg-rose-600 hover:bg-rose-500 text-white rounded px-2 py-1 text-[10px] font-bold uppercase transition-colors flex items-center gap-0.5 cursor-pointer">
                                 <i data-lucide="upload" class="w-2.5 h-2.5"></i> CARGAR
-                                <input type="file" id="${inputId}" accept="${platformExtensions[game.system] || platformExtensions.all}" class="hidden" 
-                                    onchange="handleLocalROM(this, '${safeTitle}', '${game.system}')">
+                                <input type="file" id="${inputId}" accept="${platformExtensionsonchange="handleLocalROM(this, '${safeTitle}', '${game.system}')">
                             </label>
                         `}
                         <button onclick="resetEmulator()" class="w-7 h-7 rounded-full bg-slate-700 hover:bg-slate-600 text-white flex items-center justify-center transition-colors flex-shrink-0" title="Reiniciar emulador">
